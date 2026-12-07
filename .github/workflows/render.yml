@@ -20,10 +20,21 @@ jobs:
       - name: Install dependencies
         run: |
           npm install
-          python -m pip install --upgrade pip edge-tts
-      - name: Generate narration and ambient audio
+          python -m pip install --upgrade pip
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Fetch and trim approved Max narration
+        env:
+          ELEVENLABS_AUDIO_URL: "https://elevenlabsusercontent.com/database/workspace/a61a3426c4c04630a2ce812be8c8e434/content_generation/YQAc6KCvvpculsrpr5SB/TMElO4hhwdkmdgUOJEkT/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-multilingual-v2_Narrate%20in%20a%20fr_2026-12-07T11%3A52%3A52.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-multilingual-v2_Narrate%2520in%2520a%2520fr_2026-12-07T11%253A52%253A52.mp3&Expires=1796652000&KeyName=assets-cdn-key-1&Signature=0k-g2R-11TXs5Yr9U1xbGNTZqYo="
+        run: |
+          mkdir -p public
+          curl --fail --location "$ELEVENLABS_AUDIO_URL" --output /tmp/max-raw.mp3
+          # The first 15.348 seconds are the accidentally spoken production directions.
+          # Keep only the actual narration and gently fit it to the 45-second edit.
+          ffmpeg -y -ss 15.348 -i /tmp/max-raw.mp3 -t 48.089 -filter:a "atempo=1.0687,volume=1.0" -ar 48000 -ac 2 public/voiceover.mp3
+      - name: Generate ambient bed and transition cues
         run: python scripts/generate_audio.py
-      - name: Render gallery facts
+      - name: Render polished gallery facts
         run: npx remotion render src/index.ts GalleryFacts out/gallery-facts.mp4 --codec h264
       - name: Upload video
         uses: actions/upload-artifact@v4

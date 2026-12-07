@@ -5,6 +5,7 @@ on:
     branches: [main]
 permissions:
   contents: read
+  actions: read
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -23,22 +24,29 @@ jobs:
           python -m pip install --upgrade pip
           sudo apt-get update
           sudo apt-get install -y ffmpeg
-      - name: Fetch and trim approved Max narration
+      - name: Restore approved audio from the last successful render
         env:
-          ELEVENLABS_AUDIO_URL: "https://elevenlabsusercontent.com/database/workspace/a61a3426c4c04630a2ce812be8c8e434/content_generation/YQAc6KCvvpculsrpr5SB/TMElO4hhwdkmdgUOJEkT/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-multilingual-v2_Narrate%20in%20a%20fr_2026-12-07T11%3A52%3A52.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-multilingual-v2_Narrate%2520in%2520a%2520fr_2026-12-07T11%253A52%253A52.mp3&Expires=1796652000&KeyName=assets-cdn-key-1&Signature=0k-g2R-11TXs5Yr9U1xbGNTZqYo="
+          GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p public
-          curl --fail --location "$ELEVENLABS_AUDIO_URL" --output /tmp/max-raw.mp3
-          # The first 15.348 seconds are the accidentally spoken production directions.
-          # Keep only the actual narration and gently fit it to the 45-second edit.
-          ffmpeg -y -ss 15.348 -i /tmp/max-raw.mp3 -t 48.089 -filter:a "atempo=1.0687,volume=1.0" -ar 48000 -ac 2 public/voiceover.mp3
-      - name: Generate ambient bed and transition cues
-        run: python scripts/generate_audio.py
-      - name: Render polished gallery facts
-        run: npx remotion render src/index.ts GalleryFacts out/gallery-facts.mp4 --codec h264
+          mkdir -p public /tmp/previous-render out
+          curl --fail --location \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/DevAstrro/AiShorts/actions/artifacts/16067366421/zip" \
+            --output /tmp/previous-render.zip
+          unzip -j /tmp/previous-render.zip '*.mp4' -d /tmp/previous-render
+          ffmpeg -y -i /tmp/previous-render/gallery-facts.mp4 -vn \
+            -c:a libmp3lame -b:a 192k -ar 48000 -ac 2 public/voiceover.mp3
+      - name: Render silent animation
+        run: npx remotion render src/index.ts GalleryFacts out/video-silent.mp4 --codec h264
+      - name: Mux approved audio with rendered video
+        run: |
+          ffmpeg -y -i out/video-silent.mp4 -i public/voiceover.mp3 \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k \
+            -t 45 -movflags +faststart out/gallery-facts.mp4
       - name: Upload video
         uses: actions/upload-artifact@v4
         with:
           name: gallery-facts-short
           path: out/gallery-facts.mp4
-          retention-days: 14
+          retention-days: 90

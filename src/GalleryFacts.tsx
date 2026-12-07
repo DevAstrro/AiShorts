@@ -1,5 +1,5 @@
 import React from "react";
-import {AbsoluteFill, Audio, Img, interpolate, spring, staticFile, useCurrentFrame} from "remotion";
+import {AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame} from "remotion";
 
 const FPS=30;
 const scenes=[
@@ -39,9 +39,9 @@ const Atmosphere:React.FC<{frame:number;accent:string;cold?:boolean}> = ({frame,
 
 /* A clean, proportioned storybook puppet. Arms, forearms, legs and head pivot independently. */
 const ScientistPuppet:React.FC<{frame:number;pose:string;accent:string}> = ({frame,pose,accent})=>{
- const gait=pose==="walk"?Math.sin(frame*.16):Math.sin(frame*.035)*.12;
+ const gait=pose==="walk"?Math.sin(frame*.13):Math.sin(frame*.035)*.12;
  const breath=Math.sin(frame*.075)*2.5;
- const bob=pose==="walk"?Math.abs(Math.sin(frame*.16))*5:Math.sin(frame*.15)*2.2;
+ const bob=pose==="walk"?Math.abs(Math.sin(frame*.13))*5:Math.sin(frame*.15)*2.2;
  const aL=pose==="sniff"?-62+Math.sin(frame*.11)*4:pose==="present"?-48+Math.sin(frame*.09)*4:pose==="shiver"?-36+Math.sin(frame*.6)*8:pose==="guard"?-42:pose==="look"?-24+Math.sin(frame*.09)*3:pose==="walk"?gait*24:8;
  const aR=pose==="sniff"?18:pose==="present"?42+Math.sin(frame*.09)*4:pose==="shiver"?36-Math.sin(frame*.6)*8:pose==="guard"?42:pose==="look"?-55+Math.sin(frame*.1)*3:pose==="walk"?-gait*24:-8;
  const headTilt=pose==="sniff"?-7:pose==="look"?7:pose==="shiver"?-4+Math.sin(frame*.6)*2:Math.sin(frame*.07)*2;
@@ -102,7 +102,7 @@ const ScientistPuppet:React.FC<{frame:number;pose:string;accent:string}> = ({fra
     <ellipse cx="0" cy="0" rx="65" ry="78" fill="url(#skinTone)"/>
     <path d="M-64-20Q-70-91 -3-91Q61-91 66-24Q37-53 5-47Q-30-29-64-20Z" fill="#40323D"/>
     <path d="M-58-26Q-30-54-3-48Q24-62 54-34Q31-30 18-14Q-7-31-24-12Q-43-27-58-26Z" fill="#594657"/>
-    <ellipse cx="-25" cy="9" rx="12" ry={blink?1:15} fill="#FFFEF9"/>
+    <ellipse cx="-25" cy="9" rx="12" ry={15-14*blinkAmount} fill="#FFFEF9"/>
     <ellipse cx="25" cy="9" rx="12" ry={blink?1:15} fill="#FFFEF9"/>
     <circle cx="-22" cy="10" r="7" fill="#526F82"/><circle cx="28" cy="10" r="7" fill="#526F82"/>
     <circle cx="-19" cy="6" r="3" fill="#fff"/><circle cx="31" cy="6" r="3" fill="#fff"/>
@@ -225,7 +225,7 @@ const Anatomy:React.FC<{kind:string;frame:number;accent:string}> = ({kind,frame,
 const SceneStage:React.FC<{index:number;frame:number}> = ({index,frame})=>{
  const s=scenes[index];
  const local=frame-sceneFrame(index);
- const entrance=spring({frame:Math.max(0,local),fps:FPS,config:{damping:22,stiffness:90},durationInFrames:28});
+ const entrance=spring({frame:Math.max(0,local),fps:FPS,config:{damping:24,stiffness:80},durationInFrames:36});
  const titleOpacity=interpolate(entrance,[0,.8,1],[0,.8,1]);
  return <AbsoluteFill style={{overflow:"hidden",background:"linear-gradient(155deg,"+s.bg+",#1E202E 80%)"}}>
   <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse at 30% 20%,#FFFFFF17,transparent 54%)"}}/>
@@ -277,10 +277,11 @@ export const GalleryFacts:React.FC=()=>{
  const first=Math.max(0,Math.min(tokens.length-4,active-1));
  const visible=tokens.slice(first,first+4);
  const local=frame-sceneFrame(index);
- const wipe=index===0?1:clamp(local/18);
+ const rawWipe=index===0?1:clamp(local/24);
+ const wipe=rawWipe*rawWipe*(3-2*rawWipe);
  const previous=Math.max(0,index-1);
  return <AbsoluteFill style={{background:"#181725",fontFamily:"Arial,Helvetica,sans-serif",overflow:"hidden"}}>
-  {index>0&&wipe<1&&<AbsoluteFill><SceneStage index={previous} frame={frame-18}/></AbsoluteFill>}
+  {index>0&&wipe<1&&<AbsoluteFill><SceneStage index={previous} frame={frame-24}/></AbsoluteFill>}
   <div style={{position:"absolute",inset:0,clipPath:index>0&&wipe<1?"inset(0 "+((1-wipe)*100)+"% 0 0)":"none"}}>
    <SceneStage index={index} frame={frame}/>
   </div>
@@ -294,8 +295,5 @@ export const GalleryFacts:React.FC=()=>{
   <div style={{position:"absolute",left:70,right:70,bottom:47,height:4,background:"#FFFFFF33",borderRadius:4,overflow:"hidden"}}>
    <div style={{height:4,width:(time/45*100)+"%",background:"#D88970",borderRadius:4}}/>
   </div>
-  <Audio src={staticFile("voiceover.mp3")} volume={1}/>
-  <Audio src={staticFile("ambient.wav")} volume={0.14}/>
-  <Audio src={staticFile("sfx.wav")} volume={0.16}/>
  </AbsoluteFill>;
 };

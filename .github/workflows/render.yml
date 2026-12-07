@@ -32,7 +32,14 @@ jobs:
           curl --fail --location \
             -H "Authorization: Bearer $GH_TOKEN" \
             -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/DevAstrro/AiShorts/actions/artifacts/16067366421/zip" \
+            "https://api.github.com/repos/DevAstrro/AiShorts/actions/artifacts?name=gallery-facts-short&per_page=100" \
+            --output /tmp/artifacts.json
+          ARTIFACT_ID=$(python -c 'import json; d=json.load(open("/tmp/artifacts.json")); a=[x for x in d["artifacts"] if not x["expired"]]; a.sort(key=lambda x:x["created_at"], reverse=True); print(a[0]["id"] if a else "")')
+          test -n "$ARTIFACT_ID"
+          curl --fail --location \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/DevAstrro/AiShorts/actions/artifacts/$ARTIFACT_ID/zip" \
             --output /tmp/previous-render.zip
           unzip -j /tmp/previous-render.zip '*.mp4' -d /tmp/previous-render
           ffmpeg -y -i /tmp/previous-render/gallery-facts.mp4 -vn \

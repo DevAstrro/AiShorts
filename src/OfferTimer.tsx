@@ -37,7 +37,7 @@ export const OfferTimer: React.FC = () => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig();
   const scene = (start:number,end:number) => f>=start && f<end;
   const cursorX = interpolate(f,[315,350,370,410,445],[780,780,430,430,780],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
-  const cursorY = interpolate(f,[315,350,370,410,445],[1120,1120,150,150,1120],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
+  const cursorY = interpolate(f,[315,350,370,410,445],[1120,1120,420,420,1120],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
   const refreshFlash = f>=390 && f<410;
   const showBrowser = f>=65 && f<535;
   return <AbsoluteFill style={{background:C.bg,color:C.white,fontFamily:"Arial, Helvetica, sans-serif",overflow:"hidden"}}>

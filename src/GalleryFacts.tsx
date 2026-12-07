@@ -1,15 +1,15 @@
 import React from "react";
-import {AbsoluteFill, Audio, interpolate, spring, staticFile, useCurrentFrame} from "remotion";
+import {AbsoluteFill, Audio, Img, interpolate, spring, staticFile, useCurrentFrame} from "remotion";
 
 const FPS=30;
 const scenes=[
- {at:0,title:"THE BIOLOGY EDIT",heading:"SIX FACTS.\nONE BODY.",detail:"A closer look at six fascinating differences — and the science behind them.",metric:"6 SCIENCE-BACKED FACTS",accent:"#D9A16E",bg:"#50392F",pose:"present",kind:"intro"},
- {at:3.03,title:"01 / THE SENSE OF SMELL",heading:"THE NOSE\nHAS A STORY.",detail:"One small study found more cells in female olfactory bulbs. That does not prove a stronger sense of smell in every woman.",metric:"≈40–50% MORE CELLS · ONE STUDY",accent:"#E7A09A",bg:"#5B403C",pose:"sniff",kind:"smell"},
- {at:12.98,title:"02 / THE HEART",heading:"A HEARTBEAT\nIS NEVER STILL.",detail:"One large dataset found a small difference in average resting pulse. Individual results vary.",metric:"76 BPM vs 73 BPM · ONE DATASET",accent:"#F17C83",bg:"#542F43",pose:"hand",kind:"heart"},
- {at:18.39,title:"03 / COLOUR VISION",heading:"SEEING IS A\nTEAM EFFORT.",detail:"A possible fourth cone type is rare. It does not automatically mean richer colour perception.",metric:"A POSSIBLE 4TH CONE",accent:"#88C6DB",bg:"#344B60",pose:"look",kind:"eye"},
- {at:28.10,title:"04 / TEMPERATURE",heading:"YOUR SKIN\nFEELS THE COLD.",detail:"Average cold sensitivity can differ, but the range between individuals is wide.",metric:"SKIN · BLOOD VESSELS · HEAT",accent:"#9ACFE0",bg:"#344D5D",pose:"shiver",kind:"cold"},
- {at:32.30,title:"05 / IMMUNITY",heading:"DEFENCE HAS\nA TRADE-OFF.",detail:"Stronger immune responses can help fight infection and can also increase autoimmune susceptibility.",metric:"IMMUNE RESPONSE ≠ ALWAYS BETTER",accent:"#91D6B7",bg:"#294D45",pose:"guard",kind:"immune"},
- {at:37.10,title:"06 / LONGEVITY",heading:"TIME CHANGES\nTHE AVERAGE.",detail:"In a 2021 global estimate, women lived about 5.4 years longer at birth, on average.",metric:"73.8 YEARS vs 68.4 YEARS · 2021",accent:"#D7ACD4",bg:"#4C3B55",pose:"walk",kind:"life"},
+ {at:0,title:"THE BIOLOGY EDIT",heading:"SIX FACTS.\nONE BODY.",detail:"A closer look at six fascinating differences — and the science behind them.",metric:"6 SCIENCE-BACKED FACTS",accent:"#D9B887",bg:"#243447",pose:"present",kind:"intro"},
+ {at:3.03,title:"01 / THE SENSE OF SMELL",heading:"THE NOSE\nHAS A STORY.",detail:"One small study found more cells in female olfactory bulbs. That does not prove a stronger sense of smell in every woman.",metric:"≈40–50% MORE CELLS · ONE STUDY",accent:"#D6A7A0",bg:"#26394A",pose:"sniff",kind:"smell"},
+ {at:12.98,title:"02 / THE HEART",heading:"A HEARTBEAT\nIS NEVER STILL.",detail:"One large dataset found a small difference in average resting pulse. Individual results vary.",metric:"76 BPM vs 73 BPM · ONE DATASET",accent:"#D98D91",bg:"#2B354B",pose:"hand",kind:"heart"},
+ {at:18.39,title:"03 / COLOUR VISION",heading:"SEEING IS A\nTEAM EFFORT.",detail:"A possible fourth cone type is rare. It does not automatically mean richer colour perception.",metric:"A POSSIBLE 4TH CONE",accent:"#8CB9C9",bg:"#263E52",pose:"look",kind:"eye"},
+ {at:28.10,title:"04 / TEMPERATURE",heading:"YOUR SKIN\nFEELS THE COLD.",detail:"Average cold sensitivity can differ, but the range between individuals is wide.",metric:"SKIN · BLOOD VESSELS · HEAT",accent:"#91B8C8",bg:"#294454",pose:"shiver",kind:"cold"},
+ {at:32.30,title:"05 / IMMUNITY",heading:"DEFENCE HAS\nA TRADE-OFF.",detail:"Stronger immune responses can help fight infection and can also increase autoimmune susceptibility.",metric:"IMMUNE RESPONSE ≠ ALWAYS BETTER",accent:"#8FC3AC",bg:"#263F42",pose:"guard",kind:"immune"},
+ {at:37.10,title:"06 / LONGEVITY",heading:"TIME CHANGES\nTHE AVERAGE.",detail:"In a 2021 global estimate, women lived about 5.4 years longer at birth, on average.",metric:"73.8 YEARS vs 68.4 YEARS · 2021",accent:"#B9A5C7",bg:"#34384F",pose:"walk",kind:"life"},
 ];
 const narration=[
  {start:0,end:3.03,text:"Here are six science-backed facts about women."},
@@ -49,7 +49,7 @@ const ScientistPuppet:React.FC<{frame:number;pose:string;accent:string}> = ({fra
  const talk=(frame%13<5);
  const mouthOpen=talk?5:1.5;
  return <svg width="430" height="690" viewBox="0 0 390 620" style={{position:"absolute",left:-12,top:940,overflow:"visible",filter:"drop-shadow(0 20px 20px #100B1666)"}}>
-  <g transform={"translate(0 "+bob+")"}>
+  <defs><linearGradient id="skinTone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#F4D8BC"/><stop offset="1" stopColor="#D7A486"/></linearGradient><linearGradient id="coatTone" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stopColor="#F8F5EE"/><stop offset="1" stopColor="#D7D8E0"/></linearGradient><linearGradient id="hairTone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#554451"/><stop offset="1" stopColor="#2C2938"/></linearGradient><linearGradient id="shirtTone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#9B86A8"/><stop offset="1" stopColor="#655D7A"/></linearGradient></defs><g transform={"translate(0 "+bob+")"}>
    {/* legs - hip, knee and ankle pivots */}
    <g transform={"translate(145 390) rotate("+(-gait*20)+")"}>
     <path d="M-3 0Q-12 40 -9 82" stroke="#BFC3D1" strokeWidth="34" strokeLinecap="round" fill="none"/>
@@ -68,9 +68,9 @@ const ScientistPuppet:React.FC<{frame:number;pose:string;accent:string}> = ({fra
     </g>
    </g>
    {/* torso and jacket */}
-   <path d="M125 205Q190 180 255 205L270 397Q190 420 110 397Z" fill="#6D718E"/>
-   <path d="M125 205Q190 184 255 205L230 314L190 342L150 314Z" fill="#E9E0D2"/>
-   <path d="M150 206L190 255L230 206L218 397H162Z" fill="#B58BA9"/>
+   <path d="M125 205Q190 180 255 205L270 397Q190 420 110 397Z" fill="#53647C"/>
+   <path d="M125 205Q190 184 255 205L230 314L190 342L150 314Z" fill="url(#coatTone)"/>
+   <path d="M150 206L190 255L230 206L218 397H162Z" fill="url(#shirtTone)"/>
    <path d="M126 216Q190 190 254 216" stroke="#D8B6A5" strokeWidth="8" fill="none" opacity=".7"/>
    <path d="M153 337h74v54h-74Z" fill="#E7DDD0" opacity=".92"/>
    <path d="M161 349h58" stroke="#9D9AB0" strokeWidth="4" opacity=".6"/>
@@ -80,7 +80,7 @@ const ScientistPuppet:React.FC<{frame:number;pose:string;accent:string}> = ({fra
     <path d="M0 0Q-26 25 -27 72" stroke="#E7BE9F" strokeWidth="27" strokeLinecap="round" fill="none"/>
     <g transform={"translate(-27 68) rotate("+(-aL*.35)+")"}>
      <path d="M0 0Q-2 38 3 68" stroke="#E7BE9F" strokeWidth="23" strokeLinecap="round" fill="none"/>
-     <path d="M-8 63Q-26 65 -27 82Q-22 94 -4 88L13 77Q14 65 -8 63Z" fill="#E7BE9F"/>
+     <path d="M-8 63Q-26 65 -27 82Q-22 94 -4 88L13 77Q14 65 -8 63Z" fill="url(#skinTone)"/>
      <path d="M-19 78l-12 8M-8 88l-3 13M3 87l3 10" stroke="#D9A989" strokeWidth="5" strokeLinecap="round"/>
     </g>
    </g>
@@ -94,14 +94,14 @@ const ScientistPuppet:React.FC<{frame:number;pose:string;accent:string}> = ({fra
     </g>
    </g>
    {/* neck */}
-   <path d="M170 160h40v68h-40Z" fill="#D9A989"/>
+   <path d="M170 160h40v68h-40Z" fill="url(#skinTone)"/>
    {/* hair behind the face */}
-   <path d="M119 113Q109 28 190 25Q273 25 263 130L255 235Q235 265 220 224L225 112Q190 76 151 112L147 228Q124 255 115 224Z" fill="#40323D"/>
+   <path d="M119 113Q109 28 190 25Q273 25 263 130L255 235Q235 265 220 224L225 112Q190 76 151 112L147 228Q124 255 115 224Z" fill="url(#hairTone)"/>
    {/* head, expression and hair fringe */}
    <g transform={"translate(190 110) rotate("+headTilt+")"}>
-    <ellipse cx="0" cy="0" rx="65" ry="78" fill="#EBC8A8"/>
+    <ellipse cx="0" cy="0" rx="65" ry="78" fill="url(#skinTone)"/>
     <path d="M-64-20Q-70-91 -3-91Q61-91 66-24Q37-53 5-47Q-30-29-64-20Z" fill="#40323D"/>
-    <path d="M-58-26Q-30-54-3-48Q24-62 54-34Q31-30 18-14Q-7-31-24-12Q-43-27-58-26Z" fill="#57404A"/>
+    <path d="M-58-26Q-30-54-3-48Q24-62 54-34Q31-30 18-14Q-7-31-24-12Q-43-27-58-26Z" fill="#594657"/>
     <ellipse cx="-25" cy="9" rx="12" ry={blink?1:15} fill="#FFFEF9"/>
     <ellipse cx="25" cy="9" rx="12" ry={blink?1:15} fill="#FFFEF9"/>
     <circle cx="-22" cy="10" r="7" fill="#526F82"/><circle cx="28" cy="10" r="7" fill="#526F82"/>
@@ -252,7 +252,7 @@ const SceneStage:React.FC<{index:number;frame:number}> = ({index,frame})=>{
    {s.metric}
   </div>
   <div style={{position:"absolute",left:65,right:65,top:75,display:"flex",justifyContent:"space-between",color:"#F6E9D7",fontSize:17,fontWeight:900,letterSpacing:3}}>
-   <span>THE BIOLOGY EDIT</span><span>{String(index).padStart(2,"0")} / 06</span>
+   <Img src={staticFile("channel-logo.png")} style={{width:255,height:108,objectFit:"contain",objectPosition:"left center",filter:"drop-shadow(0 5px 14px #0008)"}}/><span style={{alignSelf:"center",padding:"12px 18px",border:"1px solid #FFFFFF38",borderRadius:999,background:"#101D2A88",fontSize:16,letterSpacing:2}}>{String(index).padStart(2,"0")} / 06</span>
   </div>
  </AbsoluteFill>;
 };

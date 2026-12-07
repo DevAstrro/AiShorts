@@ -170,7 +170,7 @@ const ColdAnatomy:React.FC<{frame:number}> = ({frame})=>{
   <path d="M45 145Q325 65 605 145V270Q325 335 45 270Z" fill="#E7B1A3"/>
   <path d="M45 270Q325 335 605 270V390Q325 460 45 390Z" fill="#D58B85"/>
   <path d="M45 390Q325 460 605 390V505H45Z" fill="#A76570"/>
-  <path d="M80 365Q170 330 240 368T390 366T550 360" fill="none" stroke="#729EB8" strokeWidth={mix(8,22,pulse)} strokeLinecap="round"/>
+  <path d="M80 365Q170 330 240 368T390 366T550 360" fill="none" stroke="#729EB8" strokeWidth={8+14*pulse} strokeLinecap="round"/>
   {Array.from({length:9},(_,i)=><g key={i} transform={"translate("+(95+i*58)+" "+(185+Math.sin(frame*.06+i)*7)+")"}><ellipse rx="15" ry="22" fill="#F8E4CF"/><circle cy="-5" r="7" fill="#C37C83"/></g>)}
   {Array.from({length:6},(_,i)=><path key={i} d={"M"+(130+i*75)+" 75l-18 -32m18 32l20 -32"} stroke="#C7EDFA" strokeWidth="8" strokeLinecap="round" opacity={.35+.5*pulse}/>)}
   <text x="325" y="575" textAnchor="middle" fill="#FFF1E6" fontSize="20" fontWeight="900" letterSpacing="3">SKIN · BLOOD VESSELS</text>

@@ -1,31 +1,24 @@
-# ShortsAI — Offer Timer Short
+# ShortsAI — Gallery Facts Short
 
-A 30-second, 1080×1920 Remotion video explaining what it can mean when a countdown labelled “Offer ends in 04:59” resets after a page refresh.
+45-second 9:16 Remotion explainer with a continuous gallery pan, seven frames, a vector guide character, animated infographic reveals, captions, generated male narration, and a subtle ambient synth bed.
 
-## Render in GitHub Actions
+## Render
+GitHub Actions → Render Shorts → Run workflow. Download the `gallery-facts-short` artifact when complete.
 
-1. Open the **Actions** tab.
-2. Select **Render Shorts**.
-3. Choose **Run workflow** (or push a commit to `main`).
-4. When the run finishes, download the `offer-timer-short` artifact.
-
-## Render locally
-
-Requires Node.js 20+.
-
+Local render requires Node 20+, Python 3.11+, and network access for Edge TTS:
 ```bash
 npm install
-npm run start
-npm run render
-``
+python -m pip install edge-tts
+python scripts/generate_audio.py
+npx remotion render src/index.ts GalleryFacts out/gallery-facts.mp4 --codec h264
+```
 
-Output: `out/offer-timer.mp4`
+## Fact caveats
+- Olfactory bulb: one small post-mortem study found 40–50% more cells in female samples; this is not a universal 40% smell advantage.
+- Heart rate: averages vary; one middle-aged cohort reported 76 bpm for women and 73 bpm for men.
+- Fourth cone: possible tetrachromacy is uncommon and does not guarantee richer colour perception.
+- Cold: average thermal sensation and skin-temperature differences exist, with substantial individual variation.
+- Immunity: stronger immune responses can coexist with higher autoimmune-disease susceptibility.
+- Lifespan: Our World in Data reports a 5.4-year global gap in 2021 (73.8 years women, 68.4 men).
 
-## Video details
-
-- 9:16 vertical format
-- 1080 × 1920 pixels
-- 30 FPS, 30 seconds
-- Animated countdown, browser mockup, refresh interaction, reset reveal, and explanatory ending
-
-The script deliberately avoids claiming that every resetting timer is fraudulent. A reset can suggest a browser-side countdown, but the actual offer deadline must be checked separately.
+These are population-level findings, not rules about every individual.

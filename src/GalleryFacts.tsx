@@ -123,7 +123,6 @@ const Character:React.FC<{frame:number;accent:string}> = ({frame,accent}) => {
   const blink=frame%173<5;
   return <svg width="170" height="240" viewBox="0 0 170 240" style={{overflow:"visible",filter:"drop-shadow(0 12px 14px #0006)"}}>
     <g transform={"translate(0 "+bob+")"}>
-      <path d="M48 204l-4 22M113 204l4 22" stroke="#D8D7E4" strokeWidth="17" strokeLinecap="round"/>
       <g transform={"rotate("+legA+" 58 184)"}><path d="M58 175l-8 42M50 217h-20" stroke="#D8D7E4" strokeWidth="17" strokeLinecap="round"/></g>
       <g transform={"rotate("+legB+" 108 184)"}><path d="M108 175l8 42M116 217h20" stroke="#D8D7E4" strokeWidth="17" strokeLinecap="round"/></g>
       <path d="M42 82Q77 67 112 82L125 160H30Z" fill="#9C7AC6"/>

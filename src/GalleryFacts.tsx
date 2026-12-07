@@ -48,13 +48,13 @@ const Puppet:React.FC<{frame:number;pose:string;accent:string}> = ({frame,pose,a
  const rightArm=pose==="sniff"?52+Math.sin(frame*.17)*6:pose==="present"?38-gait*9:pose==="shiver"?52-Math.sin(frame*.75)*8:pose==="guard"?40:pose==="walk"?-gait*25:-18+Math.sin(frame*.14)*8;
  const tilt=pose==="sniff"?-8+Math.sin(frame*.12)*3:pose==="look"?9+Math.sin(frame*.09)*4:pose==="shiver"?-5+Math.sin(frame*.8)*3:Math.sin(frame*.08)*4;
  const blink=frame%169<5;
- const mouth=pose==="sniff"?"M151 146q10 7 20 0":pose==="shiver"?"M151 146q10 -3 20 0":"M151 145q10 11 20 0";
+ const mouth=pose==="sniff"?"M-10 42q10 8 20 0":pose==="shiver"?"M-10 42q10 -3 20 0":"M-10 41q10 10 20 0";
  return <svg width="440" height="720" viewBox="0 0 340 550" style={{position:"absolute",left:18,top:1015,overflow:"visible",filter:"drop-shadow(0 26px 24px #100B1680)"}}>
   <g transform={"translate(0 "+bob+")"}>
    {/* legs: hip, knee, ankle and shoe pivots */}
    <g transform={"translate(125 370) rotate("+(-gait*22)+")"}>
     <path d="M0 0q-10 48 -7 95l-7 28q2 15 42 12l8-15-11-13-3-107Z" fill="#D0D1D9"/>
-    <path d="M-15 487h52q14 0 17 12l-5 11h-67q-12-8 3-23Z" fill="#423844"/>
+    <path d="M-15 118h52q14 0 17 12l-5 11h-67q-12-8 3-23Z" fill="#423844"/>
    </g>
    <g transform={"translate(195 370) rotate("+(gait*22)+")"}>
     <path d="M0 0q10 48 7 95l7 28q-2 15-42 12l-8-15 11-13 3-107Z" fill="#D0D1D9"/>

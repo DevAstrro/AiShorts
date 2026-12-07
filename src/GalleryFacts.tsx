@@ -103,7 +103,7 @@ const ScientistPuppet:React.FC<{frame:number;pose:string;accent:string}> = ({fra
     <path d="M-64-20Q-70-91 -3-91Q61-91 66-24Q37-53 5-47Q-30-29-64-20Z" fill="#40323D"/>
     <path d="M-58-26Q-30-54-3-48Q24-62 54-34Q31-30 18-14Q-7-31-24-12Q-43-27-58-26Z" fill="#594657"/>
     <ellipse cx="-25" cy="9" rx="12" ry={15-14*blinkAmount} fill="#FFFEF9"/>
-    <ellipse cx="25" cy="9" rx="12" ry={blink?1:15} fill="#FFFEF9"/>
+    <ellipse cx="25" cy="9" rx="12" ry={15-14*blinkAmount} fill="#FFFEF9"/>
     <circle cx="-22" cy="10" r="7" fill="#526F82"/><circle cx="28" cy="10" r="7" fill="#526F82"/>
     <circle cx="-19" cy="6" r="3" fill="#fff"/><circle cx="31" cy="6" r="3" fill="#fff"/>
     <path d="M-42-12q14-11 27-3M15-15q15-8 29 4" stroke="#59414A" strokeWidth="5" fill="none" strokeLinecap="round"/>

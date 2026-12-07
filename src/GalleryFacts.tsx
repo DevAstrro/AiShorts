@@ -21,10 +21,10 @@ const captions=[
  "WOMEN OFTEN MOUNT STRONGER IMMUNE RESPONSES",
  "GLOBALLY WOMEN LIVE ABOUT FIVE YEARS LONGER"
 ];
-const Badge=({children,bg="#39D7C3",color="#2C2330"})=><div style={{display:"inline-block",padding:"15px 26px",borderRadius:18,background:bg,color,fontSize:23,fontWeight:900,transform:"rotate(-5deg)",boxShadow:"0 8px 0 #0003"}}>{children}</div>;
-const Character=({f,walking,surprised})=><svg width="220" height="285" viewBox="0 0 220 285"><g transform={"translate(0 "+(walking?Math.sin(f*.35)*7:0)+")"}><path d="M65 165 L55 260 L95 260 L112 195 L135 260 L175 260 L155 160Z" fill="#343640"/><path d="M55 260h40v15H50z M135 260h40l12 15h-52z" fill="#24252D"/><path d="M55 120 Q110 90 170 120 L185 205 Q110 225 40 205Z" fill="#F07850"/><path d="M55 135 Q20 150 35 205 L60 200 L80 150Z" fill="#F07850"/><path d="M170 135 Q205 105 205 65 L220 72 Q222 150 180 200Z" fill="#F07850"/><circle cx="110" cy="75" r="56" fill="#F4E4C8"/><circle cx="92" cy="70" r="5"/><circle cx="130" cy="70" r="5"/>{surprised?<ellipse cx="111" cy="101" rx="10" ry="14" fill="#33252D"/>:<path d="M92 98 Q110 118 130 98" stroke="#33252D" strokeWidth="5" fill="none" strokeLinecap="round"/>}</g></svg>;
+const Badge:React.FC<React.PropsWithChildren<{bg?:string;color?:string}>>=({children,bg="#39D7C3",color="#2C2330"})=><div style={{display:"inline-block",padding:"15px 26px",borderRadius:18,background:bg,color,fontSize:23,fontWeight:900,transform:"rotate(-5deg)",boxShadow:"0 8px 0 #0003"}}>{children}</div>;
+const Character:React.FC<{f:number;walking:boolean;surprised:boolean}>=({f,walking,surprised})=><svg width="220" height="285" viewBox="0 0 220 285"><g transform={"translate(0 "+(walking?Math.sin(f*.35)*7:0)+")"}><path d="M65 165 L55 260 L95 260 L112 195 L135 260 L175 260 L155 160Z" fill="#343640"/><path d="M55 260h40v15H50z M135 260h40l12 15h-52z" fill="#24252D"/><path d="M55 120 Q110 90 170 120 L185 205 Q110 225 40 205Z" fill="#F07850"/><path d="M55 135 Q20 150 35 205 L60 200 L80 150Z" fill="#F07850"/><path d="M170 135 Q205 105 205 65 L220 72 Q222 150 180 200Z" fill="#F07850"/><circle cx="110" cy="75" r="56" fill="#F4E4C8"/><circle cx="92" cy="70" r="5"/><circle cx="130" cy="70" r="5"/>{surprised?<ellipse cx="111" cy="101" rx="10" ry="14" fill="#33252D"/>:<path d="M92 98 Q110 118 130 98" stroke="#33252D" strokeWidth="5" fill="none" strokeLinecap="round"/>}</g></svg>;
 
-const Art=({i,local})=>{
+const Art:React.FC<{i:number;local:number}>=({i,local})=>{
  const [title,sub,tag,bg]=facts[i], pop=interpolate(local,[0,15],[.75,1],{extrapolateRight:"clamp"});
  const dark=[0,2,3,5,6].includes(i), ink=dark?"#FFF8E8":"#302631";
  return <div style={{position:"absolute",left:i*step+100,top:370,width:900,height:1010,borderRadius:42,background:bg,border:"12px solid #211B2A",boxShadow:"0 28px 0 #241B2B,0 50px 90px #0005",overflow:"hidden",transform:"scale("+pop+")"}}>
@@ -58,6 +58,6 @@ export const GalleryFacts:React.FC=()=>{
   </div>
   <div style={{position:"absolute",left:0,right:0,bottom:78,display:"flex",justifyContent:"center",gap:7,flexWrap:"wrap",padding:"0 70px",fontSize:28,fontWeight:1000,lineHeight:1.25,textAlign:"center",textShadow:"-3px -3px 0 #160F1A,3px -3px 0 #160F1A,-3px 3px 0 #160F1A,3px 3px 0 #160F1A,0 5px 5px #000"}}>{words.map((w,i)=><span key={i} style={{color:i===active?"#FFE36E":"#fff"}}>{w}</span>)}</div>
   <div style={{position:"absolute",top:42,left:55,right:55,display:"flex",justifyContent:"space-between",color:"#F8EEDC",fontSize:20,fontWeight:900,letterSpacing:3}}><span>FACT GALLERY</span><span>{String(Math.floor(f/30)).padStart(2,"0")} / 45</span></div>
-  <Audio src={staticFile("voiceover.mp3")} volume={1}/><Audio src={staticFile("ambient.wav")} volume={0.13}/>
+  <Audio src={staticFile("voiceover.mp3")} volume={1}/><Audio src={staticFile("ambient.wav")} volume={0.13}/><Audio src={staticFile("sfx.wav")} volume={0.22}/>
  </AbsoluteFill>;
 };

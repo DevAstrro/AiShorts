@@ -45,9 +45,9 @@ const ScientistPuppet:React.FC<{frame:number;pose:string;accent:string}> = ({fra
  const aL=pose==="sniff"?-62+Math.sin(frame*.11)*4:pose==="present"?-48+Math.sin(frame*.09)*4:pose==="shiver"?-36+Math.sin(frame*.6)*8:pose==="guard"?-42:pose==="look"?-24+Math.sin(frame*.09)*3:pose==="walk"?gait*24:8;
  const aR=pose==="sniff"?18:pose==="present"?42+Math.sin(frame*.09)*4:pose==="shiver"?36-Math.sin(frame*.6)*8:pose==="guard"?42:pose==="look"?-55+Math.sin(frame*.1)*3:pose==="walk"?-gait*24:-8;
  const headTilt=pose==="sniff"?-7:pose==="look"?7:pose==="shiver"?-4+Math.sin(frame*.6)*2:Math.sin(frame*.07)*2;
- const blink=frame%181<5;
- const talk=(frame%13<5);
- const mouthOpen=talk?5:1.5;
+ const blinkPhase=frame%181;
+ const blinkAmount=blinkPhase<5?Math.sin(Math.PI*blinkPhase/5):0;
+ const mouthOpen=1.5+3.5*(.5+.5*Math.sin(frame*.52));
  return <svg width="430" height="690" viewBox="0 0 390 620" style={{position:"absolute",left:-12,top:940,overflow:"visible",filter:"drop-shadow(0 20px 20px #100B1666)"}}>
   <defs><linearGradient id="skinTone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#F4D8BC"/><stop offset="1" stopColor="#D7A486"/></linearGradient><linearGradient id="coatTone" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stopColor="#F8F5EE"/><stop offset="1" stopColor="#D7D8E0"/></linearGradient><linearGradient id="hairTone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#554451"/><stop offset="1" stopColor="#2C2938"/></linearGradient><linearGradient id="shirtTone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#9B86A8"/><stop offset="1" stopColor="#655D7A"/></linearGradient></defs><g transform={"translate(0 "+bob+")"}>
    {/* legs - hip, knee and ankle pivots */}

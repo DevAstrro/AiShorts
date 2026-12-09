@@ -458,16 +458,17 @@ const Caption:React.FC<{scene:Scene;progress:number}> = ({scene,progress}) => {
 
 const Outro:React.FC = () => {
   const frame=useCurrentFrame();
-  const opacity=interpolate(frame,[0,8,92,120],[0,1,1,0],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
-  const red=interpolate(frame,[0,78],[255,190],{extrapolateRight:"clamp"});
-  const green=interpolate(frame,[0,78],[245,28],{extrapolateRight:"clamp"});
-  const blue=interpolate(frame,[0,78],[220,35],{extrapolateRight:"clamp"});
+  const colorProgress=interpolate(frame,[0,92],[0,1],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
+  const red=Math.round(255+(220-255)*colorProgress);
+  const green=Math.round(255+(28-255)*colorProgress);
+  const blue=Math.round(255+(38-255)*colorProgress);
   const color="rgb("+red+","+green+","+blue+")";
-  const fade=interpolate(frame,[98,120],[0,1],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
+  const fade=interpolate(frame,[88,120],[0,1],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
+  const textOpacity=1-fade;
   return <AbsoluteFill style={{backgroundColor:"#05060a",justifyContent:"center",alignItems:"center"}}>
     <div style={{position:"absolute",inset:0,background:"radial-gradient(circle at 50% 48%,rgba(93,30,35,.2),transparent 62%)"}}/>
-    <div style={{opacity,fontFamily:"Georgia,serif",fontSize:68,lineHeight:1.2,fontWeight:700,textAlign:"center",padding:"0 64px",color,textShadow:"0 0 24px rgba(220,35,35,.28)"}}>
-      Would you love more stories like this?
+    <div style={{opacity:textOpacity,fontFamily:"Georgia,serif",fontSize:72,lineHeight:1.2,fontWeight:700,textAlign:"center",padding:"0 64px",color,textShadow:"0 0 24px rgba(220,35,38,.28)"}}>
+      Would you be Isaac Newton?
       <div style={{fontFamily:"Arial,sans-serif",fontSize:34,fontWeight:800,letterSpacing:3,marginTop:34}}>COMMENT BELOW ↓</div>
     </div>
     <AbsoluteFill style={{backgroundColor:"#000",opacity:fade,pointerEvents:"none"}}/>

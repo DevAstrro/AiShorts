@@ -17,11 +17,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install dependencies
-        run: |
-          npm install
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
+      - name: Install Node dependencies
+        run: npm install
       - name: Generate original music and sound effects
         run: python scripts/generate_audio.py
       - name: Render Newton Short

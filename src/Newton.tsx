@@ -240,7 +240,29 @@ const Character:React.FC<{scene:Scene;progress:number}> = ({scene,progress}) => 
   const hair=old?"#e5dfd2":kind==="school"?"#664538":"#59453c";
   const coat=old?"#282d42":"#202b42";
   const sitting=scene.pose==="sit";
-  return <g transform={"translate("+(540+walk)+" "+(1280+bob)+") scale(1.13)"}>
+  if(kind==="birth") return <g transform={"translate(0 "+(Math.sin(progress*Math.PI*2)*5)+")"}>
+    <g transform="translate(255 930)">
+      <path d="M-85 210 L-135 470 L135 470 L85 210Z" fill="#4a3b37"/>
+      <circle cx="0" cy="125" r="76" fill="#a97961"/>
+      <path d="M-92 130 Q-115 8 0 5 Q115 8 92 130 L65 88 L-65 88Z" fill="#47362f"/>
+      <path d="M-120 205 L-190 440 L190 440 L120 205Z" fill="#554c55"/>
+      <path d="M-65 185 L0 250 L65 185" fill="none" stroke="#c9bca9" strokeWidth="12"/>
+    </g>
+    <g transform="translate(825 930)">
+      <path d="M-85 210 L-135 470 L135 470 L85 210Z" fill="#51404a"/>
+      <circle cx="0" cy="125" r="76" fill="#bd8d70"/>
+      <path d="M-98 130 Q-110 0 0 0 Q110 0 98 130 L70 78 L-70 78Z" fill="#e1d6c9"/>
+      <path d="M-120 205 L-190 440 L190 440 L120 205Z" fill="#68616a"/>
+      <path d="M-65 185 L0 250 L65 185" fill="none" stroke="#dfd0ba" strokeWidth="12"/>
+    </g>
+    <ellipse cx="540" cy="1210" rx="270" ry="88" fill="#1a1419" opacity=".25"/>
+    <path d="M310 1135 Q540 990 770 1135 L735 1280 Q540 1370 345 1280Z" fill="#e7e1d4" stroke="#b6a892" strokeWidth="12"/>
+    <path d="M370 1160 Q540 1080 710 1160 Q680 1270 540 1295 Q400 1270 370 1160Z" fill="#c6d0d3"/>
+    <circle cx="540" cy="1110" r="58" fill="url(#skin)" stroke="#875e52" strokeWidth="5"/>
+    <path d="M492 1085 Q510 1020 570 1045 Q600 1070 588 1110" fill="#684d41"/>
+    <path d="M525 1114 L535 1118 M550 1114 L560 1118" stroke="#49342e" strokeWidth="6"/>
+  </g>;
+  return <g transform={"translate("+(540+walk)+" "+(1400+bob)+") scale(1.13)"}>
     <ellipse cx="0" cy="390" rx="185" ry="34" fill="#090d16" opacity=".42"/>
     {sitting && <g><path d="M-175 140 H175 L205 210 H-200Z" fill="#795b40"/><path d="M-150 200 V390 M150 200 V390" stroke="#493329" strokeWidth="24"/></g>}
     <path d="M-70 150 L-88 330 L-22 360 L0 330 L22 360 L88 330 L70 150Z" fill="#171d2d"/>
@@ -334,7 +356,7 @@ const HUD:React.FC<{scene:Scene;index:number}> = ({scene,index}) => {
 const Caption:React.FC<{scene:Scene;progress:number}> = ({scene,progress}) => {
   const opacity=interpolate(progress,[0,.1,.83,1],[0,1,1,0],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
   const lift=interpolate(progress,[0,.18],[28,0],{extrapolateRight:"clamp"});
-  return <div style={{position:"absolute",top:"37%",left:58,right:58,textAlign:"center",opacity,transform:"translateY("+lift+"px)",zIndex:9}}>
+  return <div style={{position:"absolute",top:"26%",left:58,right:58,textAlign:"center",opacity,transform:"translateY("+lift+"px)",zIndex:9}}>
     <div style={{display:"inline-block",maxWidth:920,padding:"22px 30px 26px",borderRadius:18,background:"linear-gradient(180deg,rgba(8,12,21,.2),rgba(8,12,21,.72))",borderTop:"1px solid rgba(255,255,255,.22)"}}>
       <div style={{fontFamily:"Georgia,serif",fontSize:48,lineHeight:1.2,fontWeight:600,color:"#fff",textShadow:"0 3px 18px rgba(0,0,0,.9)"}}>{scene.line}</div>
     </div>

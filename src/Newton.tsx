@@ -9,22 +9,22 @@ type Scene = {
 };
 
 const scenes:Scene[] = [
-  {start:0,end:2,age:"",place:"",fact:"",line:"What if you were Isaac Newton?",accent:"#f4c76b",kind:"hook",pose:"look"},
-  {start:2,end:5,age:"1 MINUTE",place:"WOOLSTHORPE, ENGLAND",fact:"PREMATURE · 1642",line:"Born early and so small, few expected you to survive.",accent:"#dceaff",kind:"birth",pose:"stand"},
-  {start:5,end:8,age:"12",place:"GRANTHAM SCHOOL",fact:"BUILDS MINIATURE MACHINES",line:"You build tiny machines, windmills and clever clocks.",accent:"#b9f2dc",kind:"school",pose:"work"},
-  {start:8,end:11,age:"18",place:"TRINITY COLLEGE, CAMBRIDGE",fact:"ARRIVES IN 1661",line:"You enter Cambridge, ready to challenge old ideas.",accent:"#d6c9ff",kind:"cambridge",pose:"walk"},
-  {start:11,end:14,age:"22",place:"THE GREAT PLAGUE",fact:"CAMBRIDGE CLOSES · 1665",line:"The plague sends you home as Cambridge shuts its doors.",accent:"#a9c5d6",kind:"plague",pose:"walk"},
-  {start:14,end:17,age:"22",place:"WOOLSTHORPE MANOR",fact:"YEARS OF PRIVATE STUDY",line:"Away from university, you study motion, light and mathematics.",accent:"#c4d2e3",kind:"study",pose:"write"},
-  {start:17,end:20,age:"23",place:"WOOLSTHORPE ORCHARD",fact:"THE FAMOUS APPLE STORY",line:"A falling apple inspires one enormous question: why does everything fall?",accent:"#ffcf64",kind:"apple",pose:"look"},
-  {start:20,end:23,age:"23",place:"FROM EARTH TO THE MOON",fact:"ONE FORCE, MANY WORLDS",line:"Could the same force pull an apple down and hold the Moon in orbit?",accent:"#f3d58b",kind:"gravity",pose:"point"},
-  {start:23,end:26,age:"23",place:"THE DARKENED ROOM",fact:"EXPERIMENTS IN VISION",line:"You investigate how light enters the eye and creates vision.",accent:"#f3a6d2",kind:"optics",pose:"hold"},
-  {start:26,end:29,age:"23",place:"THE PRISM EXPERIMENT",fact:"WHITE LIGHT CONTAINS COLOURS",line:"A prism reveals that white light is made of many colours.",accent:"#a8d9ff",kind:"prism",pose:"hold"},
-  {start:29,end:32,age:"24",place:"A NEW MATHEMATICS",fact:"DEVELOPS THE METHOD OF FLUXIONS",line:"You develop a new mathematics for describing change: calculus.",accent:"#f1c66c",kind:"calculus",pose:"write"},
-  {start:32,end:36,age:"44",place:"PRINCIPIA · 1687",fact:"LAWS OF MOTION & GRAVITY",line:"Your book connects the movement of falling objects and planets.",accent:"#f6d47a",kind:"principia",pose:"present"},
-  {start:36,end:39,age:"50",place:"THE PRIVATE LABORATORY",fact:"DECADES OF ALCHEMY RESEARCH",line:"Away from public view, you devote years to the study of alchemy.",accent:"#a8efb0",kind:"alchemy",pose:"hold",old:true},
-  {start:39,end:42,age:"53",place:"THE ROYAL MINT · 1696",fact:"WARDEN, THEN MASTER",line:"You take charge of England's coinage and fight counterfeiting.",accent:"#f4d39a",kind:"mint",pose:"present",old:true},
-  {start:42,end:46,age:"60",place:"ROYAL SOCIETY · 1703",fact:"PRESIDENT FOR 24 YEARS",line:"You become president, after years of fierce scientific disputes.",accent:"#e8a0a8",kind:"society",pose:"present",old:true},
-  {start:46,end:50,age:"84",place:"KENSINGTON · 1727",fact:"A SCIENTIFIC LEGACY",line:"You die in Kensington. Your laws reshape our view of the universe.",accent:"#d9d9ef",kind:"ending",pose:"sit",old:true},
+  {start:1,end:3,age:"",place:"",fact:"",line:"What if you were Isaac Newton?",accent:"#f4c76b",kind:"hook",pose:"look"},
+  {start:3,end:6,age:"1 MINUTE",place:"WOOLSTHORPE, ENGLAND",fact:"PREMATURE · 1642",line:"Born early and so small, few expected you to survive.",accent:"#dceaff",kind:"birth",pose:"stand"},
+  {start:6,end:9,age:"12",place:"GRANTHAM SCHOOL",fact:"BUILDS MINIATURE MACHINES",line:"You build tiny machines, windmills and clever clocks.",accent:"#b9f2dc",kind:"school",pose:"work"},
+  {start:9,end:12,age:"18",place:"TRINITY COLLEGE, CAMBRIDGE",fact:"ARRIVES IN 1661",line:"You enter Cambridge, ready to challenge old ideas.",accent:"#d6c9ff",kind:"cambridge",pose:"walk"},
+  {start:12,end:15,age:"22",place:"THE GREAT PLAGUE",fact:"CAMBRIDGE CLOSES · 1665",line:"The plague sends you home as Cambridge shuts its doors.",accent:"#a9c5d6",kind:"plague",pose:"walk"},
+  {start:15,end:18,age:"22",place:"WOOLSTHORPE MANOR",fact:"YEARS OF PRIVATE STUDY",line:"Away from university, you study motion, light and mathematics.",accent:"#c4d2e3",kind:"study",pose:"write"},
+  {start:18,end:21,age:"23",place:"WOOLSTHORPE ORCHARD",fact:"THE FAMOUS APPLE STORY",line:"A falling apple inspires one enormous question: why does everything fall?",accent:"#ffcf64",kind:"apple",pose:"look"},
+  {start:21,end:24,age:"23",place:"FROM EARTH TO THE MOON",fact:"ONE FORCE, MANY WORLDS",line:"Could the same force pull an apple down and hold the Moon in orbit?",accent:"#f3d58b",kind:"gravity",pose:"point"},
+  {start:24,end:27,age:"23",place:"THE DARKENED ROOM",fact:"EXPERIMENTS IN VISION",line:"You investigate how light enters the eye and creates vision.",accent:"#f3a6d2",kind:"optics",pose:"hold"},
+  {start:27,end:30,age:"23",place:"THE PRISM EXPERIMENT",fact:"WHITE LIGHT CONTAINS COLOURS",line:"A prism reveals that white light is made of many colours.",accent:"#a8d9ff",kind:"prism",pose:"hold"},
+  {start:30,end:33,age:"24",place:"A NEW MATHEMATICS",fact:"DEVELOPS THE METHOD OF FLUXIONS",line:"You develop a new mathematics for describing change: calculus.",accent:"#f1c66c",kind:"calculus",pose:"write"},
+  {start:33,end:37,age:"44",place:"PRINCIPIA · 1687",fact:"LAWS OF MOTION & GRAVITY",line:"Your book connects the movement of falling objects and planets.",accent:"#f6d47a",kind:"principia",pose:"present"},
+  {start:37,end:40,age:"50",place:"THE PRIVATE LABORATORY",fact:"DECADES OF ALCHEMY RESEARCH",line:"Away from public view, you devote years to the study of alchemy.",accent:"#a8efb0",kind:"alchemy",pose:"hold",old:true},
+  {start:40,end:43,age:"53",place:"THE ROYAL MINT · 1696",fact:"WARDEN, THEN MASTER",line:"You take charge of England's coinage and fight counterfeiting.",accent:"#f4d39a",kind:"mint",pose:"present",old:true},
+  {start:43,end:47,age:"60",place:"ROYAL SOCIETY · 1703",fact:"PRESIDENT FOR 24 YEARS",line:"You become president, after years of fierce scientific disputes.",accent:"#e8a0a8",kind:"society",pose:"present",old:true},
+  {start:47,end:51,age:"84",place:"KENSINGTON · 1727",fact:"A SCIENTIFIC LEGACY",line:"You die in Kensington. Your laws reshape our view of the universe.",accent:"#d9d9ef",kind:"ending",pose:"sit",old:true},
 ];
 
 const palettes:Record<string,{top:string;bottom:string;floor:string;light:string}> = {
@@ -444,12 +444,34 @@ const HUD:React.FC<{scene:Scene;index:number}> = ({scene,index}) => {
 
 const Caption:React.FC<{scene:Scene;progress:number}> = ({scene,progress}) => {
   const opacity=interpolate(progress,[0,.1,.83,1],[0,1,1,0],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
-  const lift=interpolate(progress,[0,.18],[28,0],{extrapolateRight:"clamp"});
-  return <div style={{position:"absolute",top:"34%",left:58,right:58,textAlign:"center",opacity,transform:"translateY("+lift+"px)",zIndex:9}}>
-    <div style={{display:"inline-block",maxWidth:920,padding:"22px 30px 26px",borderRadius:18,background:"linear-gradient(180deg,rgba(8,12,21,.2),rgba(8,12,21,.72))",borderTop:"1px solid rgba(255,255,255,.22)"}}>
-      <div style={{fontFamily:"Georgia,serif",fontSize:48,lineHeight:1.2,fontWeight:600,color:"#fff",textShadow:"0 3px 18px rgba(0,0,0,.9)"}}>{scene.line}</div>
+  const lift=interpolate(progress,[0,.18],[24,0],{extrapolateRight:"clamp"});
+  const emphasis=/\b(Isaac Newton|survive|tiny machines|Cambridge|plague|falling apple|gravity|Moon|light|prism|colours|calculus|planets|alchemy|coinage|president|universe)\b/gi;
+  const parts=scene.line.split(emphasis);
+  return <div style={{position:"absolute",top:"58%",left:54,right:54,textAlign:"center",opacity,transform:"translateY("+lift+"px)",zIndex:15}}>
+    <div style={{display:"inline-block",maxWidth:940,padding:"18px 28px 21px",borderRadius:16,background:"linear-gradient(180deg,rgba(8,12,21,.72),rgba(8,12,21,.86))",border:"1px solid rgba(255,255,255,.18)",boxShadow:"0 10px 34px rgba(0,0,0,.28)"}}>
+      <div style={{fontFamily:"Georgia,serif",fontSize:43,lineHeight:1.18,fontWeight:650,color:"#fff",textShadow:"0 3px 18px rgba(0,0,0,.95)"}}>
+        {parts.map((part,i)=>emphasis.test(part) ? <span key={i} style={{color:scene.accent,textShadow:"0 0 15px "+scene.accent,fontWeight:800}}>{part}</span> : <React.Fragment key={i}>{part}</React.Fragment>)}
+      </div>
     </div>
   </div>;
+};
+
+const Outro:React.FC = () => {
+  const frame=useCurrentFrame();
+  const opacity=interpolate(frame,[0,8,92,120],[0,1,1,0],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
+  const red=interpolate(frame,[0,78],[255,190],{extrapolateRight:"clamp"});
+  const green=interpolate(frame,[0,78],[245,28],{extrapolateRight:"clamp"});
+  const blue=interpolate(frame,[0,78],[220,35],{extrapolateRight:"clamp"});
+  const color="rgb("+red+","+green+","+blue+")";
+  const fade=interpolate(frame,[98,120],[0,1],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
+  return <AbsoluteFill style={{backgroundColor:"#05060a",justifyContent:"center",alignItems:"center"}}>
+    <div style={{position:"absolute",inset:0,background:"radial-gradient(circle at 50% 48%,rgba(93,30,35,.2),transparent 62%)"}}/>
+    <div style={{opacity,fontFamily:"Georgia,serif",fontSize:68,lineHeight:1.2,fontWeight:700,textAlign:"center",padding:"0 64px",color,textShadow:"0 0 24px rgba(220,35,35,.28)"}}>
+      Would you love more stories like this?
+      <div style={{fontFamily:"Arial,sans-serif",fontSize:34,fontWeight:800,letterSpacing:3,marginTop:34}}>COMMENT BELOW ↓</div>
+    </div>
+    <AbsoluteFill style={{backgroundColor:"#000",opacity:fade,pointerEvents:"none"}}/>
+  </AbsoluteFill>;
 };
 
 const SceneFrame:React.FC<{scene:Scene;index:number}> = ({scene,index}) => {
@@ -498,6 +520,7 @@ export const Newton:React.FC = () => (
     {scenes.map((scene,index)=><Sequence key={scene.kind} from={scene.start*30} durationInFrames={(scene.end-scene.start)*30}>
       <SceneFrame scene={scene} index={index}/>
     </Sequence>)}
+    <Sequence from={1530} durationInFrames={120}><Outro/></Sequence>
     <Audio src={staticFile("ambient.wav")} volume={0.78}/>
     <Audio src={staticFile("sfx.wav")} volume={0.72}/>
   </AbsoluteFill>

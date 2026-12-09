@@ -289,6 +289,17 @@ const Character:React.FC<{scene:Scene;progress:number}> = ({scene,progress}) => 
     </g>
 
     <path d="M-110 -198 Q-142 -160 -135 -72 L-111 196 Q0 240 111 196 L135 -72 Q142 -160 110 -198 Q0 -238 -110 -198Z" fill="url(#coat)" stroke="#121a29" strokeWidth="11" filter="url(#shadow)"/>
+    {/* Hands and cuffs are redrawn in front of the coat so they never disappear behind the torso. */}
+    <g transform={"rotate("+leftArm+" -94 -176)"}>
+      <path d="M-151 54 Q-133 68 -128 85" stroke="#d8cbb7" strokeWidth="31" fill="none"/>
+      <path d="M-152 77 Q-171 89 -163 119 Q-150 137 -125 123 L-112 94Z" fill="url(#skin)" stroke="#925f4f" strokeWidth="4"/>
+      <path d="M-151 99 Q-137 108 -126 103" stroke="#a96f5e" strokeWidth="4" fill="none" strokeLinecap="round"/>
+    </g>
+    <g transform={"rotate("+rightArm+" 94 -176)"}>
+      <path d="M151 54 Q133 68 128 85" stroke="#d8cbb7" strokeWidth="31" fill="none"/>
+      <path d="M152 77 Q171 89 163 119 Q150 137 125 123 L112 94Z" fill="url(#skin)" stroke="#925f4f" strokeWidth="4"/>
+      <path d="M151 99 Q137 108 126 103" stroke="#a96f5e" strokeWidth="4" fill="none" strokeLinecap="round"/>
+    </g>
     <path d="M-83 -187 L-22 -146 L0 46 L-58 -28Z" fill="#e9e2d5"/>
     <path d="M83 -187 L22 -146 L0 46 L58 -28Z" fill="#e9e2d5"/>
     <path d="M-22 -146 L0 -118 L22 -146 L0 46Z" fill="#b8ad9e"/>
@@ -304,7 +315,7 @@ const Character:React.FC<{scene:Scene;progress:number}> = ({scene,progress}) => 
       <path d="M-78 -520 Q-82 -538 -59 -545 L58 -545 Q82 -536 78 -510 L74 -350 Q71 -311 40 -300 L-42 -300 Q-72 -310 -75 -350Z" fill="url(#skin)" stroke="#80574b" strokeWidth="6" filter="url(#shadow)"/>
       <path d="M-78 -495 Q-111 -560 -55 -584 Q-13 -602 14 -584 Q85 -590 93 -527 Q96 -493 75 -469 L66 -515 Q8 -529 -54 -508Z" fill={hair}/>
       <path d="M-77 -516 Q-99 -476 -85 -437 L-72 -455Z M77 -516 Q98 -478 84 -436 L72 -454Z" fill={hair}/>
-      <path d="M-53 -486 Q-33 -500 -12 -488 M12 -488 Q36 -501 56 -485" stroke={old?"#d5d0c7":hair} strokeWidth="12" fill="none" strokeLinecap="round"/>
+      {/* Hairline only: eyebrows are drawn once in the expression layer below. */}
 
       { /* expression eyebrows */ }
       {face.brow==="surprised" || face.brow==="raised" || face.brow==="curious" ?
@@ -449,8 +460,10 @@ const SceneFrame:React.FC<{scene:Scene;index:number}> = ({scene,index}) => {
   const panX=Math.sin(progress*Math.PI*1.2+index)*22;
   const panY=interpolate(progress,[0,1],[14,-20]);
   const rotation=Math.sin(progress*Math.PI)*((index%2===0)?1.25:-1.25);
-  const introFlash=interpolate(frame,[0,5,13],[.55,0,0],{extrapolateRight:"clamp"});
-  const exitFlash=interpolate(frame,[duration-5,duration-1],[0,.24],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
+  // Keep flashes brief and restrained; the previous full-screen white wash obscured the scene.
+  const introFlash=interpolate(frame,[0,2,5],[.12,0,0],{extrapolateRight:"clamp"});
+  const exitFlash=interpolate(frame,[duration-3,duration-1],[0,.055],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
+  const showFlashWarning=frame>=duration-21 && frame<duration-3;
   return <AbsoluteFill style={{backgroundColor:"#111522",overflow:"hidden"}}>
     <div style={{position:"absolute",inset:-60,transform:"translate("+panX+"px,"+panY+"px) scale("+zoom+") rotate("+rotation+"deg)",transformOrigin:"50% 48%"}}>
       <svg viewBox="0 0 1080 1920" width="100%" height="100%">
@@ -466,7 +479,8 @@ const SceneFrame:React.FC<{scene:Scene;index:number}> = ({scene,index}) => {
     <div style={{position:"absolute",left:0,right:0,top:0,height:"27%",background:"linear-gradient(180deg,rgba(0,0,0,.35),transparent)"}}/>
     {scene.kind==="hook" && <div style={{position:"absolute",left:54,right:54,top:"14%",textAlign:"center",fontFamily:"Georgia,serif",fontSize:76,lineHeight:1.08,fontWeight:700,color:"#fff1ca",textShadow:"0 0 24px #e9ae50,0 0 58px #a777ee,0 5px 12px #000",zIndex:10}}>{scene.line}</div>}
     <HUD scene={scene} index={index}/>
-    {scene.kind!=="hook" && <Caption scene={scene} progress={progress}/>}
+    {showFlashWarning && <div style={{position:"absolute",top:28,left:"50%",transform:"translateX(-50%)",zIndex:18,padding:"5px 11px",borderRadius:5,background:"rgba(8,12,18,.72)",border:"1px solid rgba(255,255,255,.35)",color:"rgba(255,255,255,.82)",fontFamily:"Arial,sans-serif",fontSize:11,fontWeight:700,letterSpacing:1.6}}>FLASH WARNING</div>}
+    {scene.kind!=="hook" && <Caption scene={scene} progress={progress}/}>
     <div style={{position:"absolute",bottom:46,left:58,right:58,zIndex:12}}>
       <div style={{display:"flex",justifyContent:"space-between",fontFamily:"Arial,sans-serif",fontSize:12,fontWeight:800,letterSpacing:2,color:"rgba(255,255,255,.58)",marginBottom:9}}>
         <span>ISAAC NEWTON · A LIFE IN MOTION</span><span>{String(index+1).padStart(2,"0")} / 16</span>

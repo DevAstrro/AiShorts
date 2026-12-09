@@ -116,8 +116,17 @@ const Background:React.FC<{scene:Scene;progress:number}> = ({scene,progress}) =>
       <path d="M800 390 V770 M680 580 H920" stroke="#433b3a" strokeWidth="22"/>
       <path d="M690 390 L920 770 M920 390 L690 770" stroke="#d5e8ef" strokeOpacity=".12" strokeWidth="9"/>
       <rect x="120" y="1050" width="840" height="36" fill="#9c744d"/>
-      <ellipse cx="540" cy="1160" rx="420" ry="100" fill="#1a1519" opacity=".28"/>
-      <path d="M130 1140 Q540 940 950 1140" fill="none" stroke="#b17c56" strokeWidth="44"/>
+      <ellipse cx="540" cy="1390" rx="300" ry="48" fill="#1a1519" opacity=".3"/>
+      <g transform="translate(540 1190)">
+        <path d="M-250 115 L-220 330 L220 330 L250 115Z" fill="#6d4932" stroke="#30251f" strokeWidth="18"/>
+        <path d="M-205 128 Q0 45 205 128 L170 258 Q0 300 -170 258Z" fill="#d4c3a5" stroke="#9b795c" strokeWidth="12"/>
+        <path d="M-145 128 Q-120 42 0 42 Q120 42 145 128 Q90 220 0 222 Q-90 220 -145 128Z" fill="#e9dfca"/>
+        <ellipse cx="0" cy="92" rx="72" ry="62" fill="#dcae91" stroke="#946d5a" strokeWidth="8"/>
+        <path d="M-62 72 Q-35 10 15 30 Q52 25 67 74" fill="#76533f"/>
+        <path d="M-18 104 Q0 114 18 104" fill="none" stroke="#9c6f61" strokeWidth="5" strokeLinecap="round"/>
+        <path d="M-126 135 Q-90 205 0 210 Q90 205 126 135" fill="#c4d5df" stroke="#a4b8c3" strokeWidth="8"/>
+        <path d="M-210 328 V390 M210 328 V390" stroke="#4a3528" strokeWidth="22"/>
+      </g>
     </g>}
     {kind==="school" && <g>
       <rect x="100" y="260" width="880" height="940" fill="#345047" stroke="#1d2f2e" strokeWidth="20"/>
@@ -232,7 +241,8 @@ const Background:React.FC<{scene:Scene;progress:number}> = ({scene,progress}) =>
 
 const Character:React.FC<{scene:Scene;progress:number}> = ({scene,progress}) => {
   const kind=scene.kind;
-  const old=!!scene.old;
+  const ageYears=parseInt(scene.age,10)||0;
+  const old=ageYears>=44 || !!scene.old;
   const bob=Math.sin(progress*Math.PI*2)*5;
   const walk=Math.sin(progress*Math.PI*4)*9;
   const expressions:Record<string,{brow:string;mouth:string;eye:number;tilt:number;smile?:boolean}> = {
@@ -261,7 +271,8 @@ const Character:React.FC<{scene:Scene;progress:number}> = ({scene,progress}) => 
   const eyeHeight=blink?4:16*face.eye;
   const headTilt=face.tilt+Math.sin(progress*Math.PI*2)*1.5;
   const hair=old?"#dedbd3":kind==="school"?"#6b4c3e":"#5a453a";
-  return <g transform={"translate("+(540+(isWalking?walk:0))+" "+(1320+bob)+") scale(1.08)"}>
+  const ageScale=ageYears<=12?.72:ageYears<=18?.84:ageYears<=24?.94:ageYears<=44?1.02:1.08;
+  return <g transform={"translate("+(540+(isWalking?walk:0))+" "+(1320+bob)+") scale("+ageScale+")"}>
     <ellipse cx="0" cy="420" rx="158" ry="28" fill="#080c13" opacity=".42"/>
 
     {scene.pose==="sit" && <g opacity=".95">
@@ -447,7 +458,7 @@ const Caption:React.FC<{scene:Scene;progress:number}> = ({scene,progress}) => {
   const lift=interpolate(progress,[0,.18],[24,0],{extrapolateRight:"clamp"});
   const emphasis=/\b(Isaac Newton|survive|tiny machines|Cambridge|plague|falling apple|gravity|Moon|light|prism|colours|calculus|planets|alchemy|coinage|president|universe)\b/gi;
   const parts=scene.line.split(emphasis);
-  return <div style={{position:"absolute",top:"58%",left:54,right:54,textAlign:"center",opacity,transform:"translateY("+lift+"px)",zIndex:15}}>
+  return <div style={{position:"absolute",top:"64%",left:54,right:54,textAlign:"center",opacity,transform:"translateY("+lift+"px)",zIndex:15}}>
     <div style={{display:"inline-block",maxWidth:940,padding:"18px 28px 21px",borderRadius:16,background:"linear-gradient(180deg,rgba(8,12,21,.72),rgba(8,12,21,.86))",border:"1px solid rgba(255,255,255,.18)",boxShadow:"0 10px 34px rgba(0,0,0,.28)"}}>
       <div style={{fontFamily:"Georgia,serif",fontSize:43,lineHeight:1.18,fontWeight:650,color:"#fff",textShadow:"0 3px 18px rgba(0,0,0,.95)"}}>
         {parts.map((part,i)=>(/\b(Isaac Newton|survive|tiny machines|Cambridge|plague|falling apple|gravity|Moon|light|prism|colours|calculus|planets|alchemy|coinage|president|universe)\b/i).test(part) ? <span key={i} style={{color:scene.accent,textShadow:"0 0 15px "+scene.accent,fontWeight:800}}>{part}</span> : <React.Fragment key={i}>{part}</React.Fragment>)}
@@ -485,8 +496,8 @@ const SceneFrame:React.FC<{scene:Scene;index:number}> = ({scene,index}) => {
   const rotation=Math.sin(progress*Math.PI)*((index%2===0)?1.25:-1.25);
   // Keep flashes brief and restrained; the previous full-screen white wash obscured the scene.
   const introFlash=interpolate(frame,[0,2,5],[.12,0,0],{extrapolateRight:"clamp"});
-  const exitFlash=interpolate(frame,[duration-3,duration-1],[0,.055],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
-  const showFlashWarning=frame>=duration-21 && frame<duration-3;
+  const exitFlash=0;
+  const showFlashWarning=scene.kind==="hook" && frame<6;
   const sceneFadeOut=scene.kind==="ending" ? interpolate(progress,[.72,1],[1,0],{extrapolateLeft:"clamp",extrapolateRight:"clamp"}) : 1;
   return <AbsoluteFill style={{backgroundColor:"#111522",overflow:"hidden",opacity:sceneFadeOut}}>
     <div style={{position:"absolute",inset:-60,transform:"translate("+panX+"px,"+panY+"px) scale("+zoom+") rotate("+rotation+"deg)",transformOrigin:"50% 48%"}}>
@@ -494,7 +505,7 @@ const SceneFrame:React.FC<{scene:Scene;index:number}> = ({scene,index}) => {
         <Defs scene={scene}/>
         <Background scene={scene} progress={progress}/>
         <SceneFX scene={scene} progress={progress}/>
-        <Character scene={scene} progress={progress}/>
+        {scene.kind!=="birth" && <Character scene={scene} progress={progress}/>}
         <Particles scene={scene} progress={progress}/>
       </svg>
     </div>

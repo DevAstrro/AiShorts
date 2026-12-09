@@ -5,7 +5,7 @@ type Scene = {start:number; end:number; age:string; place:string; fact:string; l
 const scenes:Scene[] = [
  {start:0,end:3,age:"",place:"",fact:"",line:"What if you were Isaac Newton?",accent:"#f4c76b",kind:"hook"},
  {start:3,end:6,age:"1 MINUTE",place:"WOOLSTHORPE, ENGLAND",fact:"BORN PREMATURE · 1642",line:"Born premature, and not expected to survive.",accent:"#dceaff",kind:"birth"},
- {start:6,end:9,age:"12",place:"A LONELY CHILDHOOD",fact:"BUILDS MINIATURE MACHINES",line:"Your mother leaves you in your grandmother’s care. You turn to invention.",accent:"#b9f2dc",kind:"child"},
+ {start:6,end:9,age:"12",place:"GRANTHAM SCHOOL",fact:"BUILDS MINIATURE MACHINES",line:"At school, you become obsessed with building miniature machines.",accent:"#b9f2dc",kind:"child"},
  {start:9,end:14,age:"22",place:"THE GREAT PLAGUE",fact:"CAMBRIDGE CLOSES · 1665",line:"A plague shuts Cambridge. You return home and work in isolation.",accent:"#a9c5d6",kind:"plague"},
  {start:14,end:19,age:"23",place:"WOOLSTHORPE ORCHARD",fact:"THE FAMOUS FALLING APPLE",line:"An apple falling from a tree makes you question gravity.",accent:"#ffcf64",kind:"apple"},
  {start:19,end:23,age:"23",place:"OPTICS EXPERIMENT",fact:"INVESTIGATING HUMAN VISION",line:"You perform a daring experiment to understand how we see.",accent:"#f3a6d2",kind:"optics"},

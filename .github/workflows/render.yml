@@ -1,11 +1,10 @@
-name: Render Shorts
+name: Render Newton Short
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, newton-rebuild]
 permissions:
   contents: read
-  actions: read
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -21,39 +20,15 @@ jobs:
       - name: Install dependencies
         run: |
           npm install
-          python -m pip install --upgrade pip
           sudo apt-get update
           sudo apt-get install -y ffmpeg
-      - name: Restore approved audio from the last successful render
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p public /tmp/previous-render out
-          curl --fail --location \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/DevAstrro/AiShorts/actions/artifacts?name=gallery-facts-short&per_page=100" \
-            --output /tmp/artifacts.json
-          ARTIFACT_ID=$(python -c 'import json; d=json.load(open("/tmp/artifacts.json")); a=[x for x in d["artifacts"] if not x["expired"]]; a.sort(key=lambda x:x["created_at"], reverse=True); print(a[0]["id"] if a else "")')
-          test -n "$ARTIFACT_ID"
-          curl --fail --location \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/DevAstrro/AiShorts/actions/artifacts/$ARTIFACT_ID/zip" \
-            --output /tmp/previous-render.zip
-          unzip -j /tmp/previous-render.zip '*.mp4' -d /tmp/previous-render
-          ffmpeg -y -i /tmp/previous-render/gallery-facts.mp4 -vn \
-            -c:a libmp3lame -b:a 192k -ar 48000 -ac 2 public/voiceover.mp3
-      - name: Render silent animation
-        run: npx remotion render src/index.ts GalleryFacts out/video-silent.mp4 --codec h264
-      - name: Mux approved audio with rendered video
-        run: |
-          ffmpeg -y -i out/video-silent.mp4 -i public/voiceover.mp3 \
-            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k \
-            -t 45 -movflags +faststart out/gallery-facts.mp4
+      - name: Generate original music and sound effects
+        run: python scripts/generate_audio.py
+      - name: Render Newton Short
+        run: npm run render
       - name: Upload video
         uses: actions/upload-artifact@v4
         with:
-          name: gallery-facts-short
-          path: out/gallery-facts.mp4
+          name: newton-short
+          path: out/newton.mp4
           retention-days: 90

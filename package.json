@@ -1,11 +1,11 @@
 {
   "name": "aishorts",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
     "start": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts OfferTimer out/offer-timer.mp4",
-    "still": "remotion still src/index.ts OfferTimer out/thumbnail.png --frame=60"
+    "render": "remotion render src/index.ts Newton out/newton.mp4",
+    "still": "remotion still src/index.ts Newton out/newton-thumbnail.png --frame=90"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.300",

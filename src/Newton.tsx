@@ -480,7 +480,7 @@ const SceneFrame:React.FC<{scene:Scene;index:number}> = ({scene,index}) => {
     {scene.kind==="hook" && <div style={{position:"absolute",left:54,right:54,top:"14%",textAlign:"center",fontFamily:"Georgia,serif",fontSize:76,lineHeight:1.08,fontWeight:700,color:"#fff1ca",textShadow:"0 0 24px #e9ae50,0 0 58px #a777ee,0 5px 12px #000",zIndex:10}}>{scene.line}</div>}
     <HUD scene={scene} index={index}/>
     {showFlashWarning && <div style={{position:"absolute",top:28,left:"50%",transform:"translateX(-50%)",zIndex:18,padding:"5px 11px",borderRadius:5,background:"rgba(8,12,18,.72)",border:"1px solid rgba(255,255,255,.35)",color:"rgba(255,255,255,.82)",fontFamily:"Arial,sans-serif",fontSize:11,fontWeight:700,letterSpacing:1.6}}>FLASH WARNING</div>}
-    {scene.kind!=="hook" && <Caption scene={scene} progress={progress}/}>
+    {scene.kind!=="hook" && <Caption scene={scene} progress={progress}/>}
     <div style={{position:"absolute",bottom:46,left:58,right:58,zIndex:12}}>
       <div style={{display:"flex",justifyContent:"space-between",fontFamily:"Arial,sans-serif",fontSize:12,fontWeight:800,letterSpacing:2,color:"rgba(255,255,255,.58)",marginBottom:9}}>
         <span>ISAAC NEWTON · A LIFE IN MOTION</span><span>{String(index+1).padStart(2,"0")} / 16</span>

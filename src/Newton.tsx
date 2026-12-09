@@ -1,6 +1,6 @@
 import React from "react";
 import {
-  AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame,
+  AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame,
 } from "remotion";
 
 type Scene = {
@@ -233,64 +233,142 @@ const Background:React.FC<{scene:Scene;progress:number}> = ({scene,progress}) =>
 const Character:React.FC<{scene:Scene;progress:number}> = ({scene,progress}) => {
   const kind=scene.kind;
   const old=!!scene.old;
-  const bob=Math.sin(progress*Math.PI*2)*12;
-  const walk=Math.sin(progress*Math.PI*4)*16;
-  const rightPose=scene.pose==="point" ? -65 : scene.pose==="present" ? -12 : scene.pose==="hold" ? -35 : scene.pose==="write" ? 34 : scene.pose==="walk" ? -5 : 18;
-  const leftPose=scene.pose==="present" ? -38 : scene.pose==="write" ? 18 : scene.pose==="walk" ? 30 : 16;
-  const hair=old?"#e5dfd2":kind==="school"?"#664538":"#59453c";
-  const coat=old?"#282d42":"#202b42";
-  const sitting=scene.pose==="sit";
-  if(kind==="birth") return <g transform={"translate(0 "+(Math.sin(progress*Math.PI*2)*5)+")"}>
-    <g transform="translate(255 930)">
-      <path d="M-85 210 L-135 470 L135 470 L85 210Z" fill="#4a3b37"/>
-      <circle cx="0" cy="125" r="76" fill="#a97961"/>
-      <path d="M-92 130 Q-115 8 0 5 Q115 8 92 130 L65 88 L-65 88Z" fill="#47362f"/>
-      <path d="M-120 205 L-190 440 L190 440 L120 205Z" fill="#554c55"/>
-      <path d="M-65 185 L0 250 L65 185" fill="none" stroke="#c9bca9" strokeWidth="12"/>
+  const bob=Math.sin(progress*Math.PI*2)*5;
+  const walk=Math.sin(progress*Math.PI*4)*9;
+  const expressions:Record<string,{brow:string;mouth:string;eye:number;tilt:number;smile?:boolean}> = {
+    hook:{brow:"surprised",mouth:"open",eye:1.18,tilt:-2},
+    birth:{brow:"neutral",mouth:"soft",eye:.9,tilt:0},
+    school:{brow:"focused",mouth:"smile",eye:.88,tilt:-2},
+    cambridge:{brow:"curious",mouth:"soft",eye:1,tilt:1},
+    plague:{brow:"worried",mouth:"frown",eye:1.05,tilt:3},
+    study:{brow:"focused",mouth:"line",eye:.82,tilt:-2},
+    apple:{brow:"surprised",mouth:"open",eye:1.2,tilt:-4},
+    gravity:{brow:"raised",mouth:"wonder",eye:1.13,tilt:1},
+    optics:{brow:"squint",mouth:"line",eye:.72,tilt:-3},
+    prism:{brow:"raised",mouth:"smile",eye:1.12,tilt:0},
+    calculus:{brow:"focused",mouth:"line",eye:.82,tilt:-2},
+    principia:{brow:"confident",mouth:"smile",eye:.92,tilt:0},
+    alchemy:{brow:"curious",mouth:"soft",eye:1.02,tilt:2},
+    mint:{brow:"confident",mouth:"line",eye:.9,tilt:0},
+    society:{brow:"stern",mouth:"line",eye:.88,tilt:0},
+    ending:{brow:"calm",mouth:"soft",eye:.85,tilt:0},
+  };
+  const face=expressions[kind]||expressions.cambridge;
+  const isWalking=scene.pose==="walk";
+  const leftArm=scene.pose==="present"?-48:scene.pose==="write"?-38:scene.pose==="hold"?-25:scene.pose==="point"?18:isWalking?20:scene.pose==="sit"?-12:8;
+  const rightArm=scene.pose==="present"?45:scene.pose==="write"?-58:scene.pose==="hold"?-60:scene.pose==="point"?-72:isWalking?-18:scene.pose==="sit"?-12:10;
+  const blink= Math.abs(progress-.31)<.018 || Math.abs(progress-.78)<.018;
+  const eyeHeight=blink?4:16*face.eye;
+  const headTilt=face.tilt+Math.sin(progress*Math.PI*2)*1.5;
+  const hair=old?"#dedbd3":kind==="school"?"#6b4c3e":"#5a453a";
+  return <g transform={"translate("+(540+(isWalking?walk:0))+" "+(1320+bob)+") scale(1.08)"}>
+    <ellipse cx="0" cy="420" rx="158" ry="28" fill="#080c13" opacity=".42"/>
+
+    {scene.pose==="sit" && <g opacity=".95">
+      <path d="M-175 115 H175 L203 184 H-203Z" fill="#73543e"/>
+      <path d="M-145 174 V400 M145 174 V400" stroke="#49362e" strokeWidth="22"/>
+    </g>}
+
+    <path d="M-58 180 L-70 328 L-18 360 L0 342 L18 360 L70 328 L58 180Z" fill="#151c2b"/>
+    <path d="M-52 345 H-10 L-15 418 H-73Z M10 345 H52 L73 418 H15Z" fill="#101725"/>
+    <path d="M-76 414 L-8 414 L-14 438 L-98 438Z M8 414 L76 414 L98 438 L14 438Z" fill="#090f1b"/>
+    <path d="M-90 190 L-90 407 L-15 407 L0 376 L15 407 L90 407 L90 190Z" fill="#202b40"/>
+
+    { /* Arms are articulated at shoulder, elbow and wrist, with visible cuffs. */ }
+    <g transform={"rotate("+leftArm+" -94 -176)"}>
+      <path d="M-96 -176 Q-157 -150 -172 -70" stroke="#172238" strokeWidth="67" strokeLinecap="round" fill="none"/>
+      <path d="M-169 -73 Q-186 4 -151 73" stroke="#34465f" strokeWidth="61" strokeLinecap="round" fill="none"/>
+      <path d="M-151 54 Q-133 68 -128 85" stroke="#c7b9a4" strokeWidth="31" fill="none"/>
+      <path d="M-152 77 Q-171 89 -163 119 Q-150 137 -125 123 L-112 94Z" fill="url(#skin)" stroke="#925f4f" strokeWidth="4"/>
     </g>
-    <g transform="translate(825 930)">
-      <path d="M-85 210 L-135 470 L135 470 L85 210Z" fill="#51404a"/>
-      <circle cx="0" cy="125" r="76" fill="#bd8d70"/>
-      <path d="M-98 130 Q-110 0 0 0 Q110 0 98 130 L70 78 L-70 78Z" fill="#e1d6c9"/>
-      <path d="M-120 205 L-190 440 L190 440 L120 205Z" fill="#68616a"/>
-      <path d="M-65 185 L0 250 L65 185" fill="none" stroke="#dfd0ba" strokeWidth="12"/>
+    <g transform={"rotate("+rightArm+" 94 -176)"}>
+      <path d="M96 -176 Q157 -150 172 -70" stroke="#172238" strokeWidth="67" strokeLinecap="round" fill="none"/>
+      <path d="M169 -73 Q186 4 151 73" stroke="#34465f" strokeWidth="61" strokeLinecap="round" fill="none"/>
+      <path d="M151 54 Q133 68 128 85" stroke="#c7b9a4" strokeWidth="31" fill="none"/>
+      <path d="M152 77 Q171 89 163 119 Q150 137 125 123 L112 94Z" fill="url(#skin)" stroke="#925f4f" strokeWidth="4"/>
     </g>
-    <ellipse cx="540" cy="1210" rx="270" ry="88" fill="#1a1419" opacity=".25"/>
-    <path d="M310 1135 Q540 990 770 1135 L735 1280 Q540 1370 345 1280Z" fill="#e7e1d4" stroke="#b6a892" strokeWidth="12"/>
-    <path d="M370 1160 Q540 1080 710 1160 Q680 1270 540 1295 Q400 1270 370 1160Z" fill="#c6d0d3"/>
-    <circle cx="540" cy="1110" r="58" fill="url(#skin)" stroke="#875e52" strokeWidth="5"/>
-    <path d="M492 1085 Q510 1020 570 1045 Q600 1070 588 1110" fill="#684d41"/>
-    <path d="M525 1114 L535 1118 M550 1114 L560 1118" stroke="#49342e" strokeWidth="6"/>
-  </g>;
-  return <g transform={"translate("+(540+walk)+" "+(1400+bob)+") scale(1.13)"}>
-    <ellipse cx="0" cy="390" rx="185" ry="34" fill="#090d16" opacity=".42"/>
-    {sitting && <g><path d="M-175 140 H175 L205 210 H-200Z" fill="#795b40"/><path d="M-150 200 V390 M150 200 V390" stroke="#493329" strokeWidth="24"/></g>}
-    <path d="M-70 150 L-88 330 L-22 360 L0 330 L22 360 L88 330 L70 150Z" fill="#171d2d"/>
-    <path d="M-80 310 L-140 370 L-42 375 L-10 345Z M80 310 L140 370 L42 375 L10 345Z" fill="#121827"/>
-    <path d="M-130 350 H-35 L-30 385 H-165Z M35 350 H130 L165 385 H30Z" fill="#0d1320"/>
-    <path d="M-102 -160 L-132 -65 L-100 190 Q0 250 100 190 L132 -65 L102 -160Z" fill="url(#coat)" stroke="#101827" strokeWidth="9" filter="url(#shadow)"/>
-    <path d="M-52 -148 L0 -112 L52 -148 L30 80 L0 150 L-30 80Z" fill="#e5dfd1"/>
-    <path d="M-18 -130 L18 -130 L13 105 L0 145 L-13 105Z" fill="#b5a58f" opacity=".65"/>
-    <path d="M-118 -125 L-182 -55 L-164 28" stroke="#3e4c66" strokeWidth="58" strokeLinecap="round" fill="none"/>
-    <path d="M118 -125 L182 -55 L164 28" stroke="#3e4c66" strokeWidth="58" strokeLinecap="round" fill="none"/>
-    <g transform={"rotate("+leftPose+" -160 20)"}><path d="M-164 15 L-176 110 L-134 145" stroke="#394863" strokeWidth="52" strokeLinecap="round" fill="none"/><rect x="-158" y="118" width="42" height="54" rx="9" fill="url(#skin)"/></g>
-    <g transform={"rotate("+rightPose+" 164 20)"}><path d="M164 15 L185 105 L145 145" stroke="#394863" strokeWidth="52" strokeLinecap="round" fill="none"/><rect x="126" y="128" width="42" height="54" rx="9" fill="url(#skin)"/></g>
-    {scene.pose==="write" && <g transform={"translate("+(120+Math.sin(progress*22)*9)+" 165) rotate(-25)"}><path d="M0 0 L100 -115" stroke="#e2d8c5" strokeWidth="8"/><path d="M90 -110 L111 -142" stroke="#a87c47" strokeWidth="4"/><path d="M0 10 L130 10" stroke="#f2d48b" strokeWidth="3"/></g>}
-    {scene.pose==="hold" && <g transform="translate(205 -25)"><polygon points="0,-90 70,-15 0,60 -70,-15" fill="#bfeaff" fillOpacity=".23" stroke="#e5f8ff" strokeWidth="8" filter="url(#softGlow)"/><path d="M-45 -15 H45 M0 -90 V60" stroke="#fff" strokeOpacity=".55" strokeWidth="3"/></g>}
-    {scene.pose==="point" && <g transform="translate(185 -70)"><path d="M0 0 L80 -170" stroke="url(#skin)" strokeWidth="30" strokeLinecap="round"/><path d="M80 -170 L94 -215" stroke="#f0c39b" strokeWidth="24" strokeLinecap="round"/></g>}
-    <rect x="-26" y="-260" width="52" height="70" fill="url(#skin)"/>
-    <g transform={"rotate("+(-5+Math.sin(progress*4)*4)+" 0 -340)"}>
-      <rect x="-78" y="-430" width="156" height="174" rx="10" fill="url(#skin)" stroke="#754f45" strokeWidth="5"/>
-      <path d="M-70 -430 Q-120 -510 -48 -540 L30 -542 Q115 -510 75 -425 L60 -452 L-60 -452Z" fill={hair}/>
-      {old && <g fill="#eee9df"><path d="M-82 -448 Q-145 -440 -116 -345 L-84 -350 L-62 -420Z"/><path d="M82 -448 Q145 -440 116 -345 L84 -350 L62 -420Z"/></g>}
-      <path d="M-55 -510 L-35 -570 L0 -535 L35 -575 L65 -505" fill={hair}/>
-      <path d="M-52 -375 L-18 -383 L-10 -372 L-48 -362Z M12 -372 L22 -383 L55 -375 L48 -362Z" fill="#4a332e"/>
-      <rect x="-43" y="-372" width="29" height="20" fill="#f6f1e8"/><rect x="14" y="-372" width="29" height="20" fill="#f6f1e8"/>
-      <circle cx="-29" cy="-362" r="8" fill="#211f25"/><circle cx="29" cy="-362" r="8" fill="#211f25"/>
-      <path d="M-8 -345 L0 -315 L10 -345" stroke="#a36c5c" strokeWidth="7" fill="none"/>
-      <path d="M-20 -290 Q0 -278 20 -290" stroke="#75463f" strokeWidth="7" fill="none"/>
-      {old && <g fill="#e3dfd8"><path d="M-55 -315 Q-25 -275 0 -310 Q25 -275 55 -315 L45 -260 L-45 -260Z"/></g>}
+
+    <path d="M-110 -198 Q-142 -160 -135 -72 L-111 196 Q0 240 111 196 L135 -72 Q142 -160 110 -198 Q0 -238 -110 -198Z" fill="url(#coat)" stroke="#121a29" strokeWidth="11" filter="url(#shadow)"/>
+    <path d="M-83 -187 L-22 -146 L0 46 L-58 -28Z" fill="#e9e2d5"/>
+    <path d="M83 -187 L22 -146 L0 46 L58 -28Z" fill="#e9e2d5"/>
+    <path d="M-22 -146 L0 -118 L22 -146 L0 46Z" fill="#b8ad9e"/>
+    <path d="M-110 -184 L-139 -130 L-110 -92 L-75 -167Z M110 -184 L139 -130 L110 -92 L75 -167Z" fill="#354761"/>
+    <circle cx="-65" cy="92" r="5" fill="#c7b48f"/><circle cx="65" cy="92" r="5" fill="#c7b48f"/>
+
+    { /* Short neck overlaps the collar so the head reads as attached to the body. */ }
+    <path d="M-31 -316 L31 -316 L36 -195 Q0 -166 -36 -195Z" fill="url(#skin)" stroke="#925f4f" strokeWidth="5"/>
+    <path d="M-51 -224 L-22 -257 L0 -215 L22 -257 L51 -224 L33 -183 L-33 -183Z" fill="#f0e9db" stroke="#b3a48e" strokeWidth="4"/>
+    <path d="M-104 -190 Q-77 -215 -49 -225 L-22 -191 L-44 -146 L-90 -165Z M104 -190 Q77 -215 49 -225 L22 -191 L44 -146 L90 -165Z" fill="#2c3b55"/>
+
+    <g transform={"rotate("+headTilt+" 0 -405)"}>
+      <path d="M-78 -520 Q-82 -538 -59 -545 L58 -545 Q82 -536 78 -510 L74 -350 Q71 -311 40 -300 L-42 -300 Q-72 -310 -75 -350Z" fill="url(#skin)" stroke="#80574b" strokeWidth="6" filter="url(#shadow)"/>
+      <path d="M-78 -495 Q-111 -560 -55 -584 Q-13 -602 14 -584 Q85 -590 93 -527 Q96 -493 75 -469 L66 -515 Q8 -529 -54 -508Z" fill={hair}/>
+      <path d="M-77 -516 Q-99 -476 -85 -437 L-72 -455Z M77 -516 Q98 -478 84 -436 L72 -454Z" fill={hair}/>
+      <path d="M-53 -486 Q-33 -500 -12 -488 M12 -488 Q36 -501 56 -485" stroke={old?"#d5d0c7":hair} strokeWidth="12" fill="none" strokeLinecap="round"/>
+
+      { /* expression eyebrows */ }
+      {face.brow==="surprised" || face.brow==="raised" || face.brow==="curious" ?
+        <g stroke="#49352e" strokeWidth="10" strokeLinecap="round" fill="none">
+          <path d="M-58 -440 Q-32 -465 -8 -440"/><path d="M8 -440 Q34 -465 58 -440"/>
+        </g> :
+        face.brow==="worried" ?
+        <g stroke="#49352e" strokeWidth="10" strokeLinecap="round" fill="none">
+          <path d="M-58 -435 Q-34 -454 -8 -430"/><path d="M8 -430 Q34 -454 58 -435"/>
+        </g> :
+        face.brow==="stern" || face.brow==="focused" || face.brow==="squint" ?
+        <g stroke="#49352e" strokeWidth="11" strokeLinecap="round" fill="none">
+          <path d="M-58 -440 L-8 -430"/><path d="M8 -430 L58 -440"/>
+        </g> :
+        <g stroke="#49352e" strokeWidth="9" strokeLinecap="round" fill="none">
+          <path d="M-55 -438 Q-31 -445 -9 -438"/><path d="M9 -438 Q31 -445 55 -438"/>
+        </g>
+      }
+
+      { /* eyes, with timed blinks */ }
+      <g>
+        {blink ?
+          <g stroke="#53372f" strokeWidth="7" strokeLinecap="round"><path d="M-56 -405 Q-33 -395 -11 -405"/><path d="M11 -405 Q33 -395 56 -405"/></g> :
+          <g>
+            <ellipse cx="-34" cy="-406" rx="26" ry={eyeHeight} fill="#f5f0e9"/>
+            <ellipse cx="34" cy="-406" rx="26" ry={eyeHeight} fill="#f5f0e9"/>
+            <circle cx={-34+(face.brow==="curious"?5:0)} cy="-405" r="10" fill="#24252b"/>
+            <circle cx={34+(face.brow==="curious"?-5:0)} cy="-405" r="10" fill="#24252b"/>
+            <circle cx="-37" cy="-410" r="3" fill="#fff"/><circle cx="31" cy="-410" r="3" fill="#fff"/>
+          </g>
+        }
+      </g>
+      <path d="M-5 -390 L-1 -357 L12 -354" fill="none" stroke="#a96f5e" strokeWidth="7" strokeLinecap="round"/>
+      {face.mouth==="open" ?
+        <ellipse cx="0" cy="-332" rx="20" ry="27" fill="#4f2928" stroke="#8e5148" strokeWidth="4"/> :
+        face.mouth==="wonder" ?
+        <ellipse cx="0" cy="-332" rx="15" ry="19" fill="#633b35"/> :
+        face.mouth==="smile" ?
+        <path d="M-28 -341 Q0 -307 28 -341" stroke="#75443d" strokeWidth="8" strokeLinecap="round" fill="none"/> :
+        face.mouth==="frown" ?
+        <path d="M-27 -320 Q0 -348 27 -320" stroke="#75443d" strokeWidth="8" strokeLinecap="round" fill="none"/> :
+        face.mouth==="soft" ?
+        <path d="M-18 -330 Q0 -319 18 -330" stroke="#75443d" strokeWidth="6" strokeLinecap="round" fill="none"/> :
+        <path d="M-20 -328 H20" stroke="#75443d" strokeWidth="7" strokeLinecap="round" fill="none"/>
+      }
+      {old && <g fill="#e0ddd4" stroke="#bcb7af" strokeWidth="3">
+        <path d="M-61 -322 Q-42 -294 -22 -318 Q0 -292 22 -318 Q43 -294 61 -322 L50 -282 Q0 -260 -50 -282Z"/>
+        <path d="M-68 -339 Q-54 -320 -42 -338 L-47 -352Z M68 -339 Q54 -320 42 -338 L47 -352Z"/>
+      </g>}
     </g>
+
+    {scene.pose==="write" && <g transform={"translate(150 -55) rotate("+(Math.sin(progress*20)*8-25)+")"}>
+      <path d="M0 0 L94 -116" stroke="#eadcc4" strokeWidth="9" strokeLinecap="round"/>
+      <path d="M91 -112 L114 -150" stroke="#997144" strokeWidth="5"/>
+      <path d="M-8 15 L134 15" stroke="#deb977" strokeWidth="4" strokeDasharray="7 9"/>
+    </g>}
+    {scene.pose==="hold" && <g transform={"translate(195 -160) rotate("+(Math.sin(progress*4)*5)+")"}>
+      <polygon points="0,-82 68,-8 0,68 -68,-8" fill="#c5edff" fillOpacity=".28" stroke="#f1fbff" strokeWidth="8" filter="url(#softGlow)"/>
+      <path d="M-42 -8 H42 M0 -82 V68" stroke="#fff" strokeOpacity=".7" strokeWidth="4"/>
+    </g>}
+    {scene.pose==="present" && <g transform="translate(200 -110)">
+      <path d="M-20 0 Q45 -35 100 -68" fill="none" stroke="#f0c39b" strokeWidth="12" strokeLinecap="round"/>
+      <circle cx="107" cy="-73" r="15" fill="#f0c39b"/>
+    </g>}
   </g>;
 };
 
@@ -342,21 +420,21 @@ const SceneFX:React.FC<{scene:Scene;progress:number}> = ({scene,progress}) => {
 
 const HUD:React.FC<{scene:Scene;index:number}> = ({scene,index}) => {
   if(scene.kind==="hook") return null;
-  return <div style={{position:"absolute",top:92,left:62,width:610,boxSizing:"border-box",padding:"22px 28px 24px 32px",borderLeft:"5px solid "+scene.accent,borderRadius:"0 18px 18px 0",background:"linear-gradient(105deg,rgba(9,14,24,.83),rgba(9,14,24,.38))",boxShadow:"0 12px 38px rgba(0,0,0,.2)",color:"#fff",fontFamily:"Arial,sans-serif",zIndex:8}}>
-    <div style={{display:"flex",alignItems:"center",gap:14}}>
-      <div style={{fontSize:17,fontWeight:800,letterSpacing:5,opacity:.65}}>AGE</div>
-      <div style={{fontSize:58,lineHeight:1,fontFamily:"Georgia,serif",color:"#fff0ce",textShadow:"0 0 18px "+scene.accent}}>{scene.age}</div>
+  return <div style={{position:"absolute",top:88,right:48,width:470,boxSizing:"border-box",padding:"20px 26px 22px 22px",borderRight:"5px solid "+scene.accent,borderRadius:"18px 0 0 18px",background:"linear-gradient(255deg,rgba(9,14,24,.84),rgba(9,14,24,.36))",boxShadow:"0 12px 38px rgba(0,0,0,.22)",color:"#fff",fontFamily:"Arial,sans-serif",zIndex:8,textAlign:"right"}}>
+    <div style={{display:"flex",alignItems:"center",justifyContent:"flex-end",gap:13}}>
+      <div style={{fontSize:16,fontWeight:800,letterSpacing:5,opacity:.65}}>AGE</div>
+      <div style={{fontSize:56,lineHeight:1,fontFamily:"Georgia,serif",color:"#fff0ce",textShadow:"0 0 18px "+scene.accent}}>{scene.age}</div>
     </div>
-    <div style={{fontSize:23,fontWeight:900,letterSpacing:1.8,marginTop:14,textShadow:"0 2px 8px #000"}}>{scene.place}</div>
-    <div style={{fontSize:16,fontWeight:700,letterSpacing:1.4,marginTop:10,color:"#dce8f7"}}><span style={{color:"#68caff",paddingRight:8}}>●</span>{scene.fact}</div>
-    <div style={{position:"absolute",right:18,top:16,fontSize:13,letterSpacing:2,opacity:.4}}>0{index+1}/16</div>
+    <div style={{fontSize:22,fontWeight:900,letterSpacing:1.4,marginTop:13,textShadow:"0 2px 8px #000"}}>{scene.place}</div>
+    <div style={{fontSize:15,fontWeight:700,letterSpacing:1.1,marginTop:10,color:"#dce8f7"}}>{scene.fact}<span style={{color:"#68caff",paddingLeft:8}}>●</span></div>
+    <div style={{position:"absolute",left:16,top:13,fontSize:12,letterSpacing:2,opacity:.4}}>{String(index+1).padStart(2,"0")}/16</div>
   </div>;
 };
 
 const Caption:React.FC<{scene:Scene;progress:number}> = ({scene,progress}) => {
   const opacity=interpolate(progress,[0,.1,.83,1],[0,1,1,0],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
   const lift=interpolate(progress,[0,.18],[28,0],{extrapolateRight:"clamp"});
-  return <div style={{position:"absolute",top:"26%",left:58,right:58,textAlign:"center",opacity,transform:"translateY("+lift+"px)",zIndex:9}}>
+  return <div style={{position:"absolute",top:"34%",left:58,right:58,textAlign:"center",opacity,transform:"translateY("+lift+"px)",zIndex:9}}>
     <div style={{display:"inline-block",maxWidth:920,padding:"22px 30px 26px",borderRadius:18,background:"linear-gradient(180deg,rgba(8,12,21,.2),rgba(8,12,21,.72))",borderTop:"1px solid rgba(255,255,255,.22)"}}>
       <div style={{fontFamily:"Georgia,serif",fontSize:48,lineHeight:1.2,fontWeight:600,color:"#fff",textShadow:"0 3px 18px rgba(0,0,0,.9)"}}>{scene.line}</div>
     </div>
@@ -384,6 +462,7 @@ const SceneFrame:React.FC<{scene:Scene;index:number}> = ({scene,index}) => {
       </svg>
     </div>
     <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse at 50% 42%,transparent 34%,rgba(0,0,0,.42) 100%)"}}/>
+    <Img src={staticFile("brand-logo.png")} style={{position:"absolute",top:42,left:48,width:238,height:101,objectFit:"contain",zIndex:14,filter:"drop-shadow(0 3px 12px rgba(0,0,0,.5))"}}/>
     <div style={{position:"absolute",left:0,right:0,top:0,height:"27%",background:"linear-gradient(180deg,rgba(0,0,0,.35),transparent)"}}/>
     {scene.kind==="hook" && <div style={{position:"absolute",left:54,right:54,top:"14%",textAlign:"center",fontFamily:"Georgia,serif",fontSize:76,lineHeight:1.08,fontWeight:700,color:"#fff1ca",textShadow:"0 0 24px #e9ae50,0 0 58px #a777ee,0 5px 12px #000",zIndex:10}}>{scene.line}</div>}
     <HUD scene={scene} index={index}/>

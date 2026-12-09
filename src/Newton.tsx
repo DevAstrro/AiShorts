@@ -9,7 +9,7 @@ type Scene = {
 };
 
 const scenes:Scene[] = [
-  {start:1,end:3,age:"",place:"",fact:"",line:"What if you were Isaac Newton?",accent:"#f4c76b",kind:"hook",pose:"look"},
+  {start:0,end:3,age:"",place:"",fact:"",line:"What if you were Isaac Newton?",accent:"#f4c76b",kind:"hook",pose:"look"},
   {start:3,end:6,age:"1 MINUTE",place:"WOOLSTHORPE, ENGLAND",fact:"PREMATURE · 1642",line:"Born early and so small, few expected you to survive.",accent:"#dceaff",kind:"birth",pose:"stand"},
   {start:6,end:9,age:"12",place:"GRANTHAM SCHOOL",fact:"BUILDS MINIATURE MACHINES",line:"You build tiny machines, windmills and clever clocks.",accent:"#b9f2dc",kind:"school",pose:"work"},
   {start:9,end:12,age:"18",place:"TRINITY COLLEGE, CAMBRIDGE",fact:"ARRIVES IN 1661",line:"You enter Cambridge, ready to challenge old ideas.",accent:"#d6c9ff",kind:"cambridge",pose:"walk"},
@@ -450,7 +450,7 @@ const Caption:React.FC<{scene:Scene;progress:number}> = ({scene,progress}) => {
   return <div style={{position:"absolute",top:"58%",left:54,right:54,textAlign:"center",opacity,transform:"translateY("+lift+"px)",zIndex:15}}>
     <div style={{display:"inline-block",maxWidth:940,padding:"18px 28px 21px",borderRadius:16,background:"linear-gradient(180deg,rgba(8,12,21,.72),rgba(8,12,21,.86))",border:"1px solid rgba(255,255,255,.18)",boxShadow:"0 10px 34px rgba(0,0,0,.28)"}}>
       <div style={{fontFamily:"Georgia,serif",fontSize:43,lineHeight:1.18,fontWeight:650,color:"#fff",textShadow:"0 3px 18px rgba(0,0,0,.95)"}}>
-        {parts.map((part,i)=>emphasis.test(part) ? <span key={i} style={{color:scene.accent,textShadow:"0 0 15px "+scene.accent,fontWeight:800}}>{part}</span> : <React.Fragment key={i}>{part}</React.Fragment>)}
+        {parts.map((part,i)=>(/\b(Isaac Newton|survive|tiny machines|Cambridge|plague|falling apple|gravity|Moon|light|prism|colours|calculus|planets|alchemy|coinage|president|universe)\b/i).test(part) ? <span key={i} style={{color:scene.accent,textShadow:"0 0 15px "+scene.accent,fontWeight:800}}>{part}</span> : <React.Fragment key={i}>{part}</React.Fragment>)}
       </div>
     </div>
   </div>;
@@ -486,7 +486,8 @@ const SceneFrame:React.FC<{scene:Scene;index:number}> = ({scene,index}) => {
   const introFlash=interpolate(frame,[0,2,5],[.12,0,0],{extrapolateRight:"clamp"});
   const exitFlash=interpolate(frame,[duration-3,duration-1],[0,.055],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
   const showFlashWarning=frame>=duration-21 && frame<duration-3;
-  return <AbsoluteFill style={{backgroundColor:"#111522",overflow:"hidden"}}>
+  const sceneFadeOut=scene.kind==="ending" ? interpolate(progress,[.72,1],[1,0],{extrapolateLeft:"clamp",extrapolateRight:"clamp"}) : 1;
+  return <AbsoluteFill style={{backgroundColor:"#111522",overflow:"hidden",opacity:sceneFadeOut}}>
     <div style={{position:"absolute",inset:-60,transform:"translate("+panX+"px,"+panY+"px) scale("+zoom+") rotate("+rotation+"deg)",transformOrigin:"50% 48%"}}>
       <svg viewBox="0 0 1080 1920" width="100%" height="100%">
         <Defs scene={scene}/>
